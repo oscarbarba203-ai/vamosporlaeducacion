@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>🎓 Quiz SEP 2026 - Vamos por la Educación Tlamachtiloyan</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root {
+    --bg-gradient: linear-gradient(135deg,#667eea 0%,#764ba2 50%,#f093fb 100%);
+    --container-bg: #fff;
+    --text-color: #333;
+    --header-bg: linear-gradient(90deg,#fff8e7,#fff,#fff8e7);
+    --header-border: #c9a961;
+    --card-bg: #f8f9fa;
+    --card-border: #764ba2;
+    --input-bg: #fff;
+    --input-border: #ddd;
+    --nav-bg: #f8f9fa;
+    --nav-border: #eee;
+    --option-bg: #fff;
+    --option-border: #ddd;
+    --option-hover: #f3e8ff;
+    --option-selected: #e8d5ff;
+    --case-bg: #fff3cd;
+    --case-border: #feca57;
+    --feedback-ok-bg: #d4f5e9;
+    --feedback-ok-text: #0a6847;
+    --feedback-bad-bg: #fde2e6;
+    --feedback-bad-text: #8b0000;
+    --feedback-time-bg: #fff3cd;
+    --feedback-time-text: #856404;
+    --table-header: #764ba2;
+    --table-row-alt: #f8f9fa;
+    --modal-bg: rgba(0,0,0,.7);
+    --modal-content-bg: #fff;
+    --student-card-bg: #fff;
+    --student-card-border: #1dd1a1;
+    --login-box-bg: #f8f9fa;
+    --role-btn-bg: #fff;
+    --role-btn-border: #ddd;
+    --role-btn-selected: #fff8e7;
+    --constancia-bg: #fff;
+    --constancia-border: #c9a961;
+    --constancia-text: #333;
+    --constancia-name: #764ba2;
+    --constancia-seal-border: #c9a961;
+    --constancia-seal-text: #c9a961;
+    --progress-bg: #eee;
+    --timer-bg: linear-gradient(90deg,#ee5a6f,#c44569);
+    --tag-ordenamiento: #48dbfb;
+    --tag-relacion: #feca57;
+    --tag-complemento: #1dd1a1;
+    --tag-directo: #ee5a6f;
+    --btn-text: #fff;
+    --small-text: #666;
+    --email-text: #666;
+  }
+
+  body.dark-mode {
+    --bg-gradient: linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+    --container-bg: #1e1e2e;
+    --text-color: #e0e0e0;
+    --header-bg: linear-gradient(90deg,#2d2d44,#1e1e2e,#2d2d44);
+    --header-border: #c9a961;
+    --card-bg: #2d2d44;
+    --card-border: #764ba2;
+    --input-bg: #2d2d44;
+    --input-border: #4a4a6a;
+    --nav-bg: #2d2d44;
+    --nav-border: #4a4a6a;
+    --option-bg: #2d2d44;
+    --option-border: #4a4a6a;
+    --option-hover: #3d3d5c;
+    --option-selected: #4a4a6a;
+    --case-bg: #3d3d2e;
+    --case-border: #feca57;
+    --feedback-ok-bg: #1e3d2e;
+    --feedback-ok-text: #4ade80;
+    --feedback-bad-bg: #3d1e2e;
+    --feedback-bad-text: #f87171;
+    --feedback-time-bg: #3d3d2e;
+    --feedback-time-text: #fbbf24;
+    --table-header: #4a3a6a;
+    --table-row-alt: #2d2d44;
+    --modal-bg: rgba(0,0,0,.85);
+    --modal-content-bg: #1e1e2e;
+    --student-card-bg: #2d2d44;
+    --student-card-border: #1dd1a1;
+    --login-box-bg: #2d2d44;
+    --role-btn-bg: #2d2d44;
+    --role-btn-border: #4a4a6a;
+    --role-btn-selected: #3d3d5c;
+    --constancia-bg: #1e1e2e;
+    --constancia-border: #c9a961;
+    --constancia-text: #e0e0e0;
+    --constancia-name: #a78bfa;
+    --constancia-seal-border: #c9a961;
+    --constancia-seal-text: #c9a961;
+    --progress-bg: #4a4a6a;
+    --timer-bg: linear-gradient(90deg,#dc2626,#b91c1c);
+    --tag-ordenamiento: #0ea5e9;
+    --tag-relacion: #eab308;
+    --tag-complemento: #10b981;
+    --tag-directo: #ef4444;
+    --btn-text: #fff;
+    --small-text: #a0a0a0;
+    --email-text: #a0a0a0;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+  body { background: var(--bg-gradient); min-height:100vh; padding:20px; color:var(--text-color); transition:background .3s, color .3s; }
+  .container { max-width:1100px; margin:0 auto; background:var(--container-bg); border-radius:20px; box-shadow:0 20px 60px rgba(0,0,0,.3); overflow:hidden; transition:background .3s; }
+  header { background: var(--header-bg); padding:20px; text-align:center; border-bottom:4px solid var(--header-border); position:relative; }
+  .logo-container { display:flex; flex-direction:column; align-items:center; gap:10px; }
+  .logo-svg { width:120px; height:120px; }
+  .logo-title { font-family:'Georgia',serif; color:#c9a961; font-size:1.4em; font-weight:bold; letter-spacing:2px; }
+  .logo-subtitle { font-family:'Brush Script MT',cursive; color:#6b7b8c; font-size:1.3em; }
+  
+  .dark-toggle {
+    position:absolute; top:15px; right:15px;
+    background:var(--container-bg); border:2px solid var(--header-border);
+    border-radius:50%; width:45px; height:45px;
+    cursor:pointer; font-size:1.5em;
+    display:flex; align-items:center; justify-content:center;
+    transition:transform .2s;
+    box-shadow:0 2px 8px rgba(0,0,0,.2);
+  }
+  .dark-toggle:hover { transform:scale(1.1); }
+
+  .screen { padding:30px; display:none; }
+  .screen.active { display:block; animation:fadeIn .5s; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+  h2 { color:#764ba2; margin-bottom:20px; border-bottom:3px solid #feca57; padding-bottom:10px; }
+  h3 { color:#ff6b6b; margin:15px 0 10px; }
+  .btn { background: linear-gradient(90deg,#c9a961,#8b7355); color:var(--btn-text); border:none; padding:12px 25px; border-radius:30px; font-size:1em; font-weight:bold; cursor:pointer; margin:5px; transition:transform .2s, box-shadow .2s; box-shadow:0 4px 10px rgba(0,0,0,.2); }
+  .btn:hover { transform:translateY(-2px); box-shadow:0 6px 15px rgba(0,0,0,.3); }
+  .btn.blue { background:linear-gradient(90deg,#48dbfb,#1dd1a1); }
+  .btn.red { background:linear-gradient(90deg,#ee5a6f,#c44569); }
+  .btn.green { background:linear-gradient(90deg,#1dd1a1,#10ac84); }
+  .btn.gold { background:linear-gradient(90deg,#c9a961,#e8c97a); }
+  .btn.small { padding:6px 14px; font-size:.85em; }
+  input, select, textarea { width:100%; padding:10px; margin:5px 0; border:2px solid var(--input-border); border-radius:10px; font-size:1em; background:var(--input-bg); color:var(--text-color); }
+  input:focus, select:focus, textarea:focus { border-color:#764ba2; outline:none; }
+  .login-box { max-width:400px; margin:40px auto; padding:30px; background:var(--login-box-bg); border-radius:15px; text-align:center; }
+  .role-buttons { display:flex; gap:15px; justify-content:center; margin:20px 0; }
+  .role-btn { flex:1; padding:25px; border-radius:15px; cursor:pointer; border:3px solid var(--role-btn-border); background:var(--role-btn-bg); transition:all .3s; }
+  .role-btn:hover { transform:scale(1.05); border-color:#c9a961; }
+  .role-btn.selected { border-color:#c9a961; background:var(--role-btn-selected); }
+  .role-btn .emoji { font-size:3em; display:block; }
+  .dashboard-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin:20px 0; }
+  .stat-card { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:20px; border-radius:15px; text-align:center; }
+  .stat-card.green { background:linear-gradient(135deg,#1dd1a1,#10ac84); }
+  .stat-card.orange { background:linear-gradient(135deg,#feca57,#ff9f43); }
+  .stat-card.red { background:linear-gradient(135deg,#ee5a6f,#c44569); }
+  .stat-card.gold { background:linear-gradient(135deg,#c9a961,#e8c97a); }
+  .stat-card .num { font-size:2.5em; font-weight:bold; }
+  .question-card { background:var(--card-bg); padding:20px; margin:15px 0; border-radius:15px; border-left:5px solid var(--card-border); }
+  .case-box { background:var(--case-bg); padding:15px; border-radius:10px; margin:10px 0; border-left:4px solid var(--case-border); font-style:italic; line-height:1.6; }
+  .options { margin:15px 0; }
+  .option { background:var(--option-bg); padding:12px; margin:8px 0; border:2px solid var(--option-border); border-radius:10px; cursor:pointer; transition:all .2s; color:var(--text-color); }
+  .option:hover { border-color:#764ba2; background:var(--option-hover); }
+  .option.selected { border-color:#764ba2; background:var(--option-selected); }
+  .progress-bar { background:var(--progress-bg); height:20px; border-radius:10px; overflow:hidden; margin:15px 0; }
+  .progress-fill { background:linear-gradient(90deg,#1dd1a1,#48dbfb); height:100%; transition:width .5s; text-align:center; color:#fff; font-weight:bold; line-height:20px; }
+  .feedback { padding:15px; border-radius:10px; margin:15px 0; font-weight:bold; }
+  .feedback.ok { background:var(--feedback-ok-bg); color:var(--feedback-ok-text); border-left:5px solid #1dd1a1; }
+  .feedback.bad { background:var(--feedback-bad-bg); color:var(--feedback-bad-text); border-left:5px solid #ee5a6f; }
+  .feedback.time { background:var(--feedback-time-bg); color:var(--feedback-time-text); border-left:5px solid #feca57; }
+  table { width:100%; border-collapse:collapse; margin:15px 0; }
+  th, td { padding:10px; border:1px solid var(--input-border); text-align:left; color:var(--text-color); }
+  th { background:var(--table-header); color:#fff; }
+  tr:nth-child(even) { background:var(--table-row-alt); }
+  .modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--modal-bg); z-index:1000; justify-content:center; align-items:center; }
+  .modal.active { display:flex; }
+  .modal-content { background:var(--modal-content-bg); padding:30px; border-radius:15px; max-width:700px; width:90%; max-height:90vh; overflow-y:auto; }
+  .tag { display:inline-block; padding:3px 10px; border-radius:15px; font-size:.8em; font-weight:bold; margin:2px; color:#fff; }
+  .tag.ordenamiento { background:var(--tag-ordenamiento); }
+  .tag.relacion { background:var(--tag-relacion); color:#333; }
+  .tag.complemento { background:var(--tag-complemento); }
+  .tag.directo { background:var(--tag-directo); }
+  .order-item, .match-item { background:var(--option-bg); padding:10px; margin:5px 0; border:2px solid var(--option-border); border-radius:10px; color:var(--text-color); }
+  .nav-bar { display:flex; justify-content:space-between; align-items:center; background:var(--nav-bg); padding:15px; border-bottom:2px solid var(--nav-border); flex-wrap:wrap; }
+  .nav-bar .user-info { font-weight:bold; color:#764ba2; }
+  .theme-card { background:linear-gradient(135deg,#667eea,#764ba2); color:#fff; padding:25px; border-radius:15px; margin:10px 0; cursor:pointer; transition:transform .2s; position:relative; }
+  .theme-card:hover { transform:scale(1.02); }
+  .theme-card h3 { color:#fff; font-size:1.3em; }
+  .theme-card.t2 { background:linear-gradient(135deg,#1dd1a1,#10ac84); }
+  .theme-card.t3 { background:linear-gradient(135deg,#feca57,#ff9f43); }
+  .theme-card.t4 { background:linear-gradient(135deg,#ee5a6f,#c44569); }
+  .theme-card.locked { background:linear-gradient(135deg,#95a5a6,#7f8c8d); cursor:not-allowed; }
+  .theme-card.locked:hover { transform:none; }
+  .lock-badge { position:absolute; top:15px; right:15px; background:#ee5a6f; color:#fff; padding:5px 12px; border-radius:20px; font-size:.85em; }
+  .emoji-big { font-size:4em; text-align:center; display:block; margin:10px 0; }
+  .result-circle { width:200px; height:200px; border-radius:50%; margin:20px auto; display:flex; align-items:center; justify-content:center; font-size:3em; font-weight:bold; color:#fff; }
+  .confetti { position:fixed; width:10px; height:10px; pointer-events:none; animation:fall 3s linear; }
+  @keyframes fall { to { transform:translateY(100vh) rotate(720deg); opacity:0; } }
+  .hidden { display:none !important; }
+  .match-container { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
+  .match-col { background:var(--card-bg); padding:15px; border-radius:10px; }
+  .match-col select { margin:5px 0; background:var(--input-bg); color:var(--text-color); }
+  .tabs { display:flex; gap:10px; margin:20px 0; }
+  .tab { padding:10px 20px; background:var(--card-bg); border:2px solid var(--input-border); border-radius:10px 10px 0 0; cursor:pointer; font-weight:bold; color:var(--text-color); }
+  .tab.active { background:#764ba2; color:#fff; border-color:#764ba2; }
+  .tab-content { display:none; }
+  .tab-content.active { display:block; }
+  .student-card { background:var(--student-card-bg); padding:15px; margin:10px 0; border-radius:10px; border-left:4px solid var(--student-card-border); display:flex; justify-content:space-between; align-items:center; }
+  .student-card .info { flex:1; }
+  .student-card .email { color:var(--email-text); font-size:.9em; }
+  .theme-filter { margin:10px 0; }
+  .theme-filter select { display:inline-block; width:auto; }
+  
+  .timer-box {
+    position:sticky; top:10px; z-index:100;
+    background:var(--timer-bg);
+    color:#fff; padding:15px 25px; border-radius:15px;
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,.2);
+  }
+  .timer-display { font-size:2em; font-weight:bold; font-family:'Courier New',monospace; }
+  .timer-bar { flex:1; height:10px; background:rgba(255,255,255,.3); border-radius:5px; margin:0 15px; overflow:hidden; }
+  .timer-fill { height:100%; background:#fff; transition:width 1s linear; }
+  .timer-warning { animation:pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{background:var(--timer-bg);} 50%{background:linear-gradient(90deg,#feca57,#ff9f43);} }
+  
+  .constancia {
+    background:var(--constancia-bg); border:8px double var(--constancia-border); padding:40px;
+    max-width:800px; margin:20px auto; text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.2); color:var(--constancia-text);
+  }
+  .constancia-header { border-bottom:3px solid var(--constancia-border); padding-bottom:20px; margin-bottom:20px; }
+  .constancia-body { padding:20px 0; }
+  .constancia-title { font-family:'Georgia',serif; color:#c9a961; font-size:2em; margin:20px 0; }
+  .constancia-text { font-size:1.1em; line-height:1.8; margin:15px 0; }
+  .constancia-name { font-family:'Brush Script MT',cursive; font-size:2.5em; color:var(--constancia-name); margin:20px 0; border-bottom:2px solid var(--constancia-border); display:inline-block; padding:0 30px; }
+  .constancia-footer { border-top:3px solid var(--constancia-border); padding-top:20px; margin-top:20px; display:flex; justify-content:space-between; }
+  .constancia-folio { font-family:'Courier New',monospace; color:var(--small-text); font-size:.9em; }
+  .constancia-seal { width:100px; height:100px; border:3px solid var(--constancia-seal-border); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:20px auto; color:var(--constancia-seal-text); font-weight:bold; font-size:.9em; }
+  
+  @media(max-width:600px){
+    .match-container { grid-template-columns:1fr; }
+    header h1 { font-size:1.5em; }
+    .timer-box { flex-direction:column; gap:10px; }
+    .timer-bar { width:100%; }
+    .dark-toggle { top:10px; right:10px; width:40px; height:40px; font-size:1.3em; }
+  }
+  @media print {
+    body { background:#fff; }
+    .container { box-shadow:none; }
+    .no-print { display:none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <button class="dark-toggle" onclick="toggleDarkMode()" title="Cambiar modo">🌙</button>
+    <div class="logo-container">
+      <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 140 Q100 120 170 140 L170 160 Q100 140 30 160 Z" fill="#c9a961"/>
+        <path d="M30 140 Q100 120 170 140 L170 145 Q100 125 30 145 Z" fill="#e8c97a"/>
+        <line x1="100" y1="120" x2="100" y2="160" stroke="#8b7355" stroke-width="2"/>
+        <rect x="95" y="80" width="10" height="50" fill="#8b7355"/>
+        <circle cx="100" cy="70" r="8" fill="#6b7b8c"/>
+        <circle cx="85" cy="65" r="7" fill="#6b7b8c"/>
+        <circle cx="115" cy="65" r="7" fill="#6b7b8c"/>
+        <circle cx="75" cy="55" r="7" fill="#6b7b8c"/>
+        <circle cx="125" cy="55" r="7" fill="#6b7b8c"/>
+        <circle cx="90" cy="50" r="7" fill="#6b7b8c"/>
+        <circle cx="110" cy="50" r="7" fill="#6b7b8c"/>
+        <circle cx="100" cy="45" r="8" fill="#6b7b8c"/>
+        <circle cx="70" cy="45" r="6" fill="#6b7b8c"/>
+        <circle cx="130" cy="45" r="6" fill="#6b7b8c"/>
+        <circle cx="80" cy="40" r="6" fill="#6b7b8c"/>
+        <circle cx="120" cy="40" r="6" fill="#6b7b8c"/>
+        <circle cx="100" cy="35" r="7" fill="#6b7b8c"/>
+        <circle cx="90" cy="30" r="6" fill="#6b7b8c"/>
+        <circle cx="110" cy="30" r="6" fill="#6b7b8c"/>
+        <circle cx="100" cy="25" r="5" fill="#6b7b8c"/>
+        <ellipse cx="85" cy="60" rx="4" ry="6" fill="#c9a961" transform="rotate(-30 85 60)"/>
+        <ellipse cx="115" cy="60" rx="4" ry="6" fill="#c9a961" transform="rotate(30 115 60)"/>
+        <ellipse cx="100" cy="50" rx="4" ry="6" fill="#c9a961"/>
+        <ellipse cx="75" cy="50" rx="4" ry="6" fill="#c9a961" transform="rotate(-45 75 50)"/>
+        <ellipse cx="125" cy="50" rx="4" ry="6" fill="#c9a961" transform="rotate(45 125 50)"/>
+      </svg>
+      <div class="logo-title">VAMOS POR LA EDUCACIÓN TLAMACHTILOYAN</div>
+      <div class="logo-subtitle">Avanza al siguiente nivel</div>
+    </div>
+  </header>
+
+  <div id="login" class="screen active">
+    <div class="login-box">
+      <span class="emoji-big">👋</span>
+      <h2>¡Bienvenido/a!</h2>
+      <p style="margin:15px 0;">¿Quién eres hoy?</p>
+      <div class="role-buttons">
+        <div class="role-btn" onclick="selectRole('alumno',this)">
+          <span class="emoji">🧑‍🎓</span>
+          <b>Alumno</b><br><small>Entrar con correo</small>
+        </div>
+        <div class="role-btn" onclick="selectRole('maestro',this)">
+          <span class="emoji">👨‍🏫</span>
+          <b>Maestro</b><br><small>Correo + contraseña</small>
+        </div>
+      </div>
+      <input id="loginEmail" placeholder="Correo electrónico" type="email">
+      <input id="loginPass" type="password" placeholder="Contraseña (solo maestro)">
+      <p id="loginMsg" style="color:#ee5a6f; margin:10px 0;"></p>
+      <button class="btn gold" onclick="doLogin()">🚀 Entrar</button>
+    </div>
+  </div>
+
+  <div id="dashboard" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">👨‍🏫 Panel del Maestro: <span id="teacherName"></span></div>
+      <div>
+        <button class="btn small blue" onclick="showScreen('manageStudents')">👥 Alumnos</button>
+        <button class="btn small blue" onclick="showScreen('manageQuestions')">📝 Preguntas</button>
+        <button class="btn small" onclick="showScreen('viewResults')">📊 Resultados</button>
+        <button class="btn small gold" onclick="showScreen('viewConstancias')">🏆 Constancias</button>
+        <button class="btn small red" onclick="logout()">🚪 Salir</button>
+      </div>
+    </div>
+    <div style="padding:30px;">
+      <h2>📊 Dashboard General</h2>
+      <div class="dashboard-grid">
+        <div class="stat-card"><div class="num" id="stTotal">0</div>Preguntas Totales</div>
+        <div class="stat-card green"><div class="num" id="stAlumnos">0</div>Alumnos Registrados</div>
+        <div class="stat-card orange"><div class="num" id="stIntentos">0</div>Intentos de Quiz</div>
+        <div class="stat-card red"><div class="num" id="stPromedio">0%</div>Promedio General</div>
+        <div class="stat-card gold"><div class="num" id="stConstancias">0</div>Constancias Emitidas</div>
+      </div>
+      <div class="dashboard-grid">
+        <div class="stat-card" style="background:linear-gradient(135deg,#667eea,#764ba2);"><div class="num" id="stT1">0</div>Tema 1</div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#1dd1a1,#10ac84);"><div class="num" id="stT2">0</div>Tema 2</div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#feca57,#ff9f43);"><div class="num" id="stT3">0</div>Tema 3</div>
+        <div class="stat-card" style="background:linear-gradient(135deg,#ee5a6f,#c44569);"><div class="num" id="stT4">0</div>Tema 4</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="manageStudents" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">👥 Gestión de Alumnos</div>
+      <div>
+        <button class="btn small green" onclick="openStudentModal()">➕ Nuevo</button>
+        <button class="btn small green" onclick="openBulkModal()">📥 Masivo</button>
+        <button class="btn small blue" onclick="showScreen('dashboard')">← Volver</button>
+        <button class="btn small red" onclick="logout()">🚪 Salir</button>
+      </div>
+    </div>
+    <div style="padding:30px;">
+      <h2>👥 Alumnos Registrados</h2>
+      <p>Total: <b id="studentCount">0</b> alumnos</p>
+      <div id="studentsList"></div>
+    </div>
+  </div>
+
+  <div id="manageQuestions" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">👨‍🏫 Gestión de Preguntas</div>
+      <div>
+        <button class="btn small green" onclick="openQuestionModal()">➕ Nueva</button>
+        <button class="btn small blue" onclick="showScreen('dashboard')">← Volver</button>
+        <button class="btn small red" onclick="logout()">🚪 Salir</button>
+      </div>
+    </div>
+    <div style="padding:30px;">
+      <h2>📝 Banco de Preguntas</h2>
+      <div class="theme-filter">
+        <label><b>Filtrar por tema:</b></label>
+        <select id="themeFilter" onchange="renderQuestionsList()">
+          <option value="all">Todos los temas</option>
+          <option value="1">Tema 1</option>
+          <option value="2">Tema 2</option>
+          <option value="3">Tema 3</option>
+          <option value="4">Tema 4</option>
+        </select>
+      </div>
+      <p>Total: <b id="qCount">0</b> preguntas</p>
+      <div id="questionsList"></div>
+    </div>
+  </div>
+
+  <div id="viewResults" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">📊 Resultados de Alumnos</div>
+      <div>
+        <button class="btn small blue" onclick="showScreen('dashboard')">← Volver</button>
+        <button class="btn small red" onclick="logout()">🚪 Salir</button>
+      </div>
+    </div>
+    <div style="padding:30px;">
+      <h2>📊 Historial de Intentos</h2>
+      <div id="resultsList"></div>
+    </div>
+  </div>
+
+  <div id="viewConstancias" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">🏆 Constancias Emitidas</div>
+      <div>
+        <button class="btn small blue" onclick="showScreen('dashboard')">← Volver</button>
+        <button class="btn small red" onclick="logout()">🚪 Salir</button>
+      </div>
+    </div>
+    <div style="padding:30px;">
+      <h2>🏆 Constancias Emitidas (90%+)</h2>
+      <div id="constanciasList"></div>
+    </div>
+  </div>
+
+  <div id="themeSelect" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">🧑‍🎓 Alumno: <span id="studentName"></span></div>
+      <button class="btn small red" onclick="logout()">🚪 Salir</button>
+    </div>
+    <div style="padding:30px;">
+      <h2>🎯 Elige un tema</h2>
+      <div id="themeCards"></div>
+    </div>
+  </div>
+
+  <div id="quiz" class="screen">
+    <div class="nav-bar">
+      <div class="user-info">📝 Pregunta <span id="qCurrent">1</span> de <span id="qTotal">40</span></div>
+      <div>
+        <span id="qScore" style="font-weight:bold; color:#1dd1a1;">Aciertos: 0</span>
+      </div>
+    </div>
+    <div style="padding:30px;">
+      <div class="timer-box" id="timerBox">
+        <span>⏱️ Tiempo:</span>
+        <div class="timer-bar"><div class="timer-fill" id="timerFill" style="width:100%"></div></div>
+        <div class="timer-display" id="timerDisplay">60</div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%">0%</div></div>
+      <div id="questionArea"></div>
+      <div id="feedbackArea"></div>
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn green" id="checkBtn" onclick="checkAnswer()">✅ Verificar Respuesta</button>
+        <button class="btn blue hidden" id="nextBtn" onclick="nextQuestion()">Siguiente ➡️</button>
+      </div>
+      <p style="text-align:center; margin-top:15px; color:#ee5a6f; font-size:.9em;">⚠️ Es obligatorio contestar cada pregunta.</p>
+    </div>
+  </div>
+
+  <div id="results" class="screen">
+    <div style="padding:30px; text-align:center;">
+      <h2>🏆 ¡Quiz Terminado!</h2>
+      <div class="result-circle" id="resultCircle">0%</div>
+      <h3 id="resultMsg"></h3>
+      <p id="resultDetail" style="margin:15px 0;"></p>
+      <div id="constanciaSection"></div>
+      <div style="margin-top:20px;">
+        <button class="btn" onclick="showScreen('themeSelect')">🔁 Otro tema</button>
+        <button class="btn blue" onclick="startQuiz(currentTheme)">🔄 Repetir</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="constanciaView" class="screen">
+    <div class="no-print" style="padding:20px; text-align:center;">
+      <button class="btn gold" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+      <button class="btn blue" onclick="showScreen('results')">← Volver</button>
+    </div>
+    <div id="constanciaContent"></div>
+  </div>
+</div>
+
+<div id="studentModal" class="modal">
+  <div class="modal-content">
+    <h2 id="studentModalTitle">Nuevo Alumno</h2>
+    <label>Nombre completo:</label>
+    <input id="studentNameInput" placeholder="Ej: Juan Pérez López">
+    <label>Correo electrónico:</label>
+    <input id="studentEmailInput" type="email" placeholder="Ej: juan@ejemplo.com">
+    <p id="studentModalMsg" style="color:#ee5a6f; margin:10px 0;"></p>
+    <div style="text-align:right; margin-top:15px;">
+      <button class="btn red" onclick="closeStudentModal()">Cancelar</button>
+      <button class="btn green" onclick="saveStudent()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<div id="bulkModal" class="modal">
+  <div class="modal-content">
+    <h2>📥 Registro Masivo de Alumnos</h2>
+    <div class="tabs">
+      <div class="tab active" onclick="switchBulkTab('paste')">📋 Pegar Lista</div>
+      <div class="tab" onclick="switchBulkTab('csv')">📄 Importar CSV</div>
+    </div>
+    <div id="pasteTab" class="tab-content active">
+      <p><b>Formato:</b> Nombre, correo (uno por línea)</p>
+      <textarea id="bulkPaste" rows="10" placeholder="Juan Pérez, juan@ejemplo.com
+María López, maria@ejemplo.com"></textarea>
+    </div>
+    <div id="csvTab" class="tab-content">
+      <p><b>Selecciona un archivo CSV:</b></p>
+      <input type="file" id="csvFile" accept=".csv">
+    </div>
+    <p id="bulkMsg" style="color:#ee5a6f; margin:10px 0;"></p>
+    <div style="text-align:right; margin-top:15px;">
+      <button class="btn red" onclick="closeBulkModal()">Cancelar</button>
+      <button class="btn green" onclick="saveBulkStudents()">💾 Registrar Todos</button>
+    </div>
+  </div>
+</div>
+
+<div id="questionModal" class="modal">
+  <div class="modal-content">
+    <h2 id="modalTitle">Nueva Pregunta</h2>
+    <label>Tema:</label>
+    <select id="qTheme">
+      <option value="1">Tema 1</option>
+      <option value="2">Tema 2</option>
+      <option value="3">Tema 3</option>
+      <option value="4">Tema 4</option>
+    </select>
+    <label>Tipo de pregunta:</label>
+    <select id="qType" onchange="renderModalFields()">
+      <option value="directo">📝 Cuestionario Directo</option>
+      <option value="ordenamiento">🔢 Ordenamiento</option>
+      <option value="relacion">🔗 Relación de Elementos</option>
+      <option value="complemento">🧩 Complementario</option>
+    </select>
+    <label>Caso práctico:</label>
+    <textarea id="qCase" rows="4" placeholder="Describe el caso..."></textarea>
+    <label>Pregunta:</label>
+    <textarea id="qText" rows="2" placeholder="¿Qué se pregunta?"></textarea>
+    <div id="modalFields"></div>
+    <div style="text-align:right; margin-top:15px;">
+      <button class="btn red" onclick="closeModal()">Cancelar</button>
+      <button class="btn green" onclick="saveQuestion()">💾 Guardar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function toggleDarkMode(){
+  document.body.classList.toggle('dark-mode');
+  const isDark = document.body.classList.contains('dark-mode');
+  localStorage.setItem('darkMode', isDark);
+  document.querySelector('.dark-toggle').textContent = isDark ? '☀️' : '🌙';
+}
+if(localStorage.getItem('darkMode') === 'true'){
+  document.body.classList.add('dark-mode');
+  document.querySelector('.dark-toggle').textContent = '☀️';
+}
+
+let DB = JSON.parse(localStorage.getItem('quizSEP2026_v6')) || {
+  users: [{email:'maestro@sep2026.com', pass:'sep2026', role:'maestro', name:'Profe Admin'}],
+  students: [], questions: [], attempts: [], constancias: [], unlocks: {}
+};
+
+const TIMER_SECONDS = 60;
+
+// ============ TEMA 1: FUNDAMENTOS NEM (40 preguntas con casos EXTENDIDOS) ============
+const tema1 = [
+  {id:1, type:'directo', theme:1, case:'La Maestra Lupita Ramírez lleva quince años enseñando en una telesecundaria ubicada en la Sierra Norte de Puebla, una región caracterizada por su rica biodiversidad y por ser hogar de comunidades totonacas que han preservado sus tradiciones ancestrales a lo largo de generaciones. Al planificar su clase de Ciencias Naturales para el tercer bimestre, la maestra decide que en lugar de limitarse a explicar los contenidos del libro de texto gratuito de manera tradicional, organizará una salida de campo al río que atraviesa la comunidad. Durante esta actividad, los estudiantes observarán el ecosistema ribereño, identificarán las especies de flora y fauna presentes, entrevistarán a los abuelos y ancianos de la comunidad para conocer cómo era el río hace cincuenta años, qué cambios ha experimentado y qué prácticas tradicionales de cuidado del agua existían. Posteriormente, los estudiantes elaborarán un cartel informativo bilingüe (español y totonaco) para concientizar a la comunidad sobre la importancia de preservar el río. La supervisora escolar, al enterarse del proyecto, cuestiona a la maestra sobre si esta actividad "cumple con el programa oficial" y le sugiere que se enfoque en preparar a los estudiantes para el examen estandarizado.', text:'De acuerdo con los principios rectores de la Nueva Escuela Mexicana, ¿qué principio está aplicando principalmente la Maestra Lupita al diseñar esta experiencia de aprendizaje?', options:['Excelencia basada en calificaciones estandarizadas','Pertinencia cultural y diálogo de saberes','Competitividad entre alumnos y escuelas','Estandarización internacional del currículo'], correct:1},
+  {id:2, type:'directo', theme:1, case:'En una junta ordinaria del Consejo Técnico Escolar de la Escuela Secundaria Técnica número 47 de la Ciudad de México, el Director Roberto Hernández presenta los resultados de la evaluación interna del primer trimestre. Los datos muestran que el 35% de los estudiantes no alcanzó los aprendizajes esperados en Matemáticas y que los niveles de ansiedad reportados por los estudiantes han aumentado significativamente. Durante la discusión, el maestro de Matemáticas propone enfocarse exclusivamente en subir los puntajes de la prueba PLANEA mediante simulacros de examen y ejercicios repetitivos. La maestra de Formación Cívica y Ética sugiere que es prioritario atender el bienestar socioemocional de los estudiantes mediante círculos de diálogo y actividades de regulación emocional. Un tercer docente argumenta que lo más importante es cubrir el programa completo a como dé lugar, sin importar si los estudiantes realmente comprenden los contenidos. El director, quien recientemente participó en una capacitación sobre la Nueva Escuela Mexicana organizada por Vamos por la Educación A.C., recuerda los principios estudiados y reflexiona sobre cuál debería ser la postura correcta de la escuela.', text:'Según el concepto de Excelencia Educativa en la Nueva Escuela Mexicana, ¿cuál es la postura correcta que debería adoptar el Consejo Técnico Escolar?', options:['Solo importa subir los puntajes de PLANEA','Desarrollo integral (cognitivo y socioemocional) de los estudiantes','Solo cubrir el programa completo sin importar la comprensión','Competir con otras escuelas para obtener los mejores resultados'], correct:1},
+  {id:3, type:'directo', theme:1, case:'La Profesora Marisol González imparte la asignatura de Tecnología en una secundaria técnica ubicada en Pátzcuaro, Michoacán, una región reconocida por su tradición artesanal en la tallado de madera y la elaboración de lacas. Al inicio del ciclo escolar, durante las actividades de diagnóstico, la profesora nota que uno de sus estudiantes, Juan Carlos, proviene de una familia de artesanos talladores de madera de tercera generación. El padre de Juan Carlos, don Pedro, es reconocido en la comunidad como un maestro artesano cuyas piezas han sido exhibidas en museos estatales. La Profesora Marisol, recordando los principios de la Nueva Escuela Mexicana que estudió en su última actualización docente, decide invitar a don Pedro para que comparta sus conocimientos y técnicas tradicionales con el grupo como parte de un proyecto integrador de Tecnología. Durante tres sesiones, don Pedro enseña a los estudiantes las técnicas ancestrales de tallado, los tipos de madera que se utilizan, las herramientas tradicionales y el significado cultural de los diseños. Los estudiantes, a su vez, comparten con don Pedro los conocimientos tecnológicos modernos que han aprendido en clase, creando un verdadero intercambio de saberes.', text:'¿Qué principio fundamental de la Nueva Escuela Mexicana se evidencia claramente en esta acción de la Profesora Marisol?', options:['Memorización de contenidos académicos','Diálogo de saberes entre la escuela y la comunidad','Evaluación estandarizada de competencias','Homogeneización cultural del currículo'], correct:1},
+  {id:4, type:'directo', theme:1, case:'La Ley General de Educación, reformada en 2019, establece un nuevo rol para las escuelas en el contexto de la Nueva Escuela Mexicana. En la comunidad rural de San Juan Cotzocón, ubicada en la región mixe de Oaxaca, la escuela primaria "Benito Juárez" ha transformado radicalmente su funcionamiento. Los fines de semana, las instalaciones escolares se abren a la comunidad para ofrecer talleres de huerto urbano donde las familias aprenden técnicas de agricultura sustentable. Los martes por la noche, se proyectan películas documentales en lengua mixe seguidas de círculos de reflexión sobre la identidad cultural. Los primeros sábados de cada mes, se realizan asambleas comunitarias donde padres de familia, docentes, autoridades tradicionales y estudiantes discuten los problemas de la comunidad y proponen soluciones conjuntas. La escuela también alberga una biblioteca comunitaria con materiales en lengua mixe y español, y un espacio de exposición de artesanías locales. Esta transformación ha generado un sentido de pertenencia y orgullo comunitario que antes no existía.', text:'¿Cómo se denomina este nuevo concepto de escuela que establece la Ley General de Educación en el marco de la Nueva Escuela Mexicana?', options:['Centro de Calificación Comunitaria','Centro de Aprendizaje Comunitario','Academia de Excelencia Académica','Instituto de Formación Técnica Especializada'], correct:1},
+  {id:5, type:'directo', theme:1, case:'Durante una capacitación docente organizada por la organización "Vamos por la Educación A.C." en la ciudad de Querétaro, se analiza un caso práctico que genera intenso debate entre los participantes. El caso describe la situación de la Maestra Carmen, quien imparte clases en una secundaria de la periferia de la ciudad. Al inicio del ciclo escolar, la maestra detecta que varios de sus estudiantes son víctimas de bullying sistemático, manifestado a través de burlas constantes, exclusión de actividades grupales y mensajes ofensivos en redes sociales. En lugar de aplicar únicamente sanciones disciplinarias tradicionales como suspensiones o reportes a dirección, la Maestra Carmen decide implementar un enfoque diferente. Organiza círculos de diálogo semanales donde los estudiantes pueden expresar sus emociones en un ambiente seguro, trabaja la empatía mediante proyectos colaborativos que requieren la participación de todos, e involucra activamente a las familias en el proceso mediante talleres sobre comunicación no violenta y resolución pacífica de conflictos. Después de tres meses, los indicadores de convivencia escolar mejoran significativamente.', text:'¿Qué fin de la educación establecido en la Nueva Escuela Mexicana se está promoviendo principalmente con esta intervención de la Maestra Carmen?', options:['Pensamiento crítico únicamente','Cultura de paz y convivencia armónica','Competitividad académica entre estudiantes','Disciplina punitiva y sancionadora'], correct:1},
+  {id:6, type:'directo', theme:1, case:'El Maestro Javier López enseña en una secundaria indígena ubicada en la comunidad de Cherán, Michoacán, un pueblo purépecha que se caracteriza por su fuerte organización comunitaria y la preservación de sus tradiciones ancestrales. Al planear su unidad didáctica sobre ecosistemas y biodiversidad para el segundo grado, el Maestro Javier decide que no se limitará a enseñar únicamente los contenidos oficiales del programa de Ciencias. Investiga y consulta con los ancianos de la comunidad para integrar los conocimientos ancestrales sobre plantas medicinales, los ciclos agrícolas tradicionales basados en la observación astronómica, y las técnicas de agricultura sustentable que han permitido a la comunidad preservar sus bosques durante siglos. Los estudiantes realizan entrevistas a los abuelos, documentan los conocimientos tradicionales en videos y presentaciones, y comparan estos saberes con los contenidos científicos del programa oficial, encontrando puntos de convergencia y enriquecimiento mutuo.', text:'Esta práctica docente responde principalmente al principio de:', options:['Interculturalidad crítica y valoración de saberes','Estandarización curricular nacional','Educación homogénea para todos los contextos','Memorización tradicional de contenidos'], correct:0},
+  {id:7, type:'directo', theme:1, case:'En una secundaria técnica de la alcaldía Iztapalapa en la Ciudad de México, el grupo de tercer grado analiza una noticia reciente sobre los altos niveles de contaminación del aire en su zona. El docente de Ciencias, el Maestro Fernando, guía a los estudiantes a través de un proceso de investigación donde primero recopilan información de diversas fuentes (periódicos, estudios científicos, testimonios de vecinos), luego debaten en equipos sobre las causas y consecuencias del problema, contrastan la veracidad de las diferentes fuentes identificando posibles sesgos, y finalmente proponen soluciones fundamentadas que presentan ante las autoridades locales. Durante el proceso, los estudiantes desarrollan habilidades para distinguir entre hechos y opiniones, identificar argumentos sólidos y débiles, y construir posturas propias basadas en evidencia.', text:'¿Qué fin de la educación de la Nueva Escuela Mexicana se está desarrollando principalmente en esta experiencia de aprendizaje?', options:['Pensamiento crítico y análisis fundamentado','Memorización de datos sobre contaminación','Reproducción de información de fuentes oficiales','Conductismo y respuestas automáticas'], correct:0},
+  {id:8, type:'directo', theme:1, case:'La Directora Ana Martínez de la Escuela Secundaria General número 128 recibe una circular de la supervisión escolar que indica que debe "preparar a sus alumnos para competir en el mercado global" mediante la implementación de programas de inglés intensivo, certificaciones internacionales y competencias académicas entre escuelas. La circular enfatiza la importancia de los rankings escolares y sugiere que las escuelas con mejores resultados en pruebas estandarizadas recibirán mayores recursos. La Directora Ana, quien recientemente participó en un diplomado sobre la Nueva Escuela Mexicana, reflexiona profundamente sobre este mensaje y lo contrasta con los principios que ha estudiado sobre el verdadero propósito de la educación en el contexto mexicano actual. Recuerda especialmente los fines de la educación establecidos en el artículo 3° constitucional y en la Ley General de Educación.', text:'Según los principios de la Nueva Escuela Mexicana, la educación busca principalmente:', options:['Competitividad individual en el mercado global','Transformación social y bienestar colectivo','Clasificación de alumnos por rendimiento académico','Rentabilidad económica de las instituciones educativas'], correct:1},
+  {id:9, type:'directo', theme:1, case:'Un docente de secundaria de la asignatura de Biología planea su clase considerando múltiples dimensiones del desarrollo de sus estudiantes. No solo se enfoca en los saberes científicos sobre el cuerpo humano y los ecosistemas, sino que también toma en cuenta las experiencias previas de cada estudiante, sus emociones y estados de ánimo, los contextos familiares diversos (algunos viven con ambos padres, otros con abuelos, algunos en situación de calle), y los diferentes ritmos de aprendizaje que observa en el grupo. Diseña actividades diferenciadas que permiten a cada estudiante avanzar desde su propio punto de partida, establece vínculos afectivos con sus estudiantes, y crea un ambiente de aula donde el error se considera parte del aprendizaje.', text:'Esta práctica docente corresponde al concepto de:', options:['Excelencia como desarrollo integral del ser humano','Excelencia como obtención de calificaciones altas','Educación estandarizada para todos por igual','Enseñanza tradicional centrada en el docente'], correct:0},
+  {id:10, type:'directo', theme:1, case:'En una comunidad maya de Yucatán llamada Tixcacal Guardia, la escuela primaria "José María Pino Suárez" ha implementado un proyecto innovador de educación intercultural. La escuela incorpora el "tsolil", que en lengua maya significa "sabiduría" o "conocimiento ancestral", junto con los contenidos nacionales establecidos por la SEP. Los estudiantes aprenden matemáticas contando semillas de calabaza y maíz como lo hacían sus abuelos, lo que les permite comprender conceptos de suma, multiplicación y división desde una perspectiva culturalmente significativa. También aprenden sobre el sistema de numeración maya vigesimal, comparándolo con el sistema decimal occidental. Los ancianos de la comunidad participan activamente como "maestros comunitarios" compartiendo conocimientos sobre astronomía maya, el calendario agrícola y las prácticas de milpa.', text:'Esta experiencia educativa es un ejemplo claro de:', options:['Pertinencia cultural y contextualización del aprendizaje','Globalización educativa homogeneizante','Educación homogeneizada para todos los contextos','Estandarización del currículo nacional'], correct:0},
+  {id:11, type:'ordenamiento', theme:1, case:'El Maestro Ricardo Aguilar, asesor técnico pedagógico de la zona escolar 147, está explicando a un grupo de docentes de secundaria cómo se construye y organiza el currículo en el marco de la Nueva Escuela Mexicana. Para hacer la explicación más comprensible, utiliza la analogía de una muñeca rusa (matrioshka), donde cada muñeca contiene a otra más pequeña, representando los diferentes niveles de concreción curricular. Les explica que el currículo va desde lo más general y abstracto (los grandes principios y fines de la educación) hasta lo más específico y concreto (lo que se trabaja día a día en el aula con los estudiantes). Los docentes toman notas y hacen preguntas sobre cómo se relacionan estos niveles entre sí.', text:'Ordena los niveles de desagregación curricular del MÁS GENERAL al MÁS ESPECÍFICO según la estructura de la NEM:', items:['Perfil de egreso','Ejes articuladores','Campos formativos','Fases/Grados'], correct:[0,1,2,3]},
+  {id:12, type:'ordenamiento', theme:1, case:'La Maestra Elena Vargas prepara una secuencia didáctica basada en los principios de la Nueva Escuela Mexicana para su grupo de tercer grado de secundaria. Quiere que sus estudiantes comprendan no solo los contenidos, sino también el proceso lógico de transformación social que propone el modelo educativo. Para ello, diseña una actividad donde los estudiantes analizan problemas de su comunidad y proponen soluciones. La maestra explica que este proceso sigue una secuencia lógica que comienza con el desarrollo de habilidades de pensamiento, pasa por el reconocimiento de diferentes perspectivas, continúa con la toma de decisiones colectivas y culmina con acciones concretas de transformación.', text:'Ordena los fines de la educación según su secuencia lógica de construcción en la NEM:', items:['Pensamiento crítico','Diálogo de saberes','Toma de decisiones colectivas','Transformación social'], correct:[0,1,2,3]},
+  {id:13, type:'ordenamiento', theme:1, case:'Un director de escuela secundaria explica a su consejo técnico los componentes de la excelencia educativa según la Nueva Escuela Mexicana. Les dice que la excelencia no es lo que muchos creen tradicionalmente (solo calificaciones altas o ganar competencias), sino un concepto mucho más amplio e integral. Les presenta las diferentes dimensiones del desarrollo que la NEM propone, explicando que cada una es equally importante y que se construyen de manera progresiva, desde lo más individual hasta lo más colectivo.', text:'Ordena las dimensiones del desarrollo integral que propone la NEM de lo individual a lo colectivo:', items:['Desarrollo cognitivo','Desarrollo socioemocional','Desarrollo corporal y motor','Desarrollo comunitario'], correct:[0,1,2,3]},
+  {id:14, type:'ordenamiento', theme:1, case:'La Profesora Sara Jiménez explica a sus alumnos de la Escuela Normal Superior cómo la escuela mexicana se ha transformado históricamente a lo largo de más de cien años, hasta llegar al concepto actual de la Nueva Escuela Mexicana. Les presenta los diferentes modelos educativos que han existido, sus características principales, sus fortalezas y sus limitaciones, para que los futuros docentes comprendan el contexto histórico en el que se inserta la reforma educativa actual.', text:'Ordena cronológicamente los modelos educativos de México del más antiguo al más reciente:', items:['Modelo tradicional conductista','Modelo por competencias (2011-2017)','Nueva Escuela Mexicana (2022)'], correct:[0,1,2]},
+  {id:15, type:'ordenamiento', theme:1, case:'El Maestro Luis Ortega trabaja un proyecto comunitario con sus estudiantes de secundaria sobre la problemática del agua en su comunidad. Les explica los pasos del método de proyectos según la Nueva Escuela Mexicana, enfatizando que no se trata solo de hacer una investigación escolar, sino de generar un impacto real en la comunidad. Les dice que el método tiene fases claras que deben seguirse para garantizar que el proyecto sea significativo y transformador.', text:'Ordena las fases del método de proyectos comunitarios según la NEM:', items:['Identificación del problema','Planeación','Acción','Reflexión y evaluación'], correct:[0,1,2,3]},
+  {id:16, type:'ordenamiento', theme:1, case:'En una capacitación regional organizada por "Vamos por la Educación A.C." en el estado de Veracruz, se analiza la estructura de la Ley General de Educación vigente y su relación con la Nueva Escuela Mexicana. El capacitador presenta los principios rectores que establece el artículo 12 de la LGE y explica cómo estos principios se articulan entre sí para formar el marco filosófico y pedagógico de la educación mexicana contemporánea.', text:'Ordena los principios rectores de la NEM según su aparición en el artículo 12 de la LGE:', items:['La comunidad como centro','Pertinencia cultural','Diálogo de saberes','Pensamiento crítico'], correct:[0,1,2,3]},
+  {id:17, type:'ordenamiento', theme:1, case:'La Directora Mónica Salinas organiza un proceso de evaluación formativa en su escuela secundaria. Convoca a su consejo técnico para explicar las fases del proceso evaluativo según la Nueva Escuela Mexicana, enfatizando que la evaluación no es solo un momento final de calificación, sino un proceso continuo que acompaña todo el aprendizaje.', text:'Ordena las fases del proceso de evaluación formativa según la NEM:', items:['Diagnóstico inicial','Acompañamiento durante el proceso','Retroalimentación continua','Valoración integral final'], correct:[0,1,2,3]},
+  {id:18, type:'ordenamiento', theme:1, case:'Un estudiante de la Escuela Normal Superior de Oaxaca pregunta a su profesora de Didáctica sobre la evolución del concepto de currículo en México. La profesora le explica que el currículo ha pasado de ser un documento cerrado y prescriptivo a convertirse en un conjunto de niveles que van desde lo más abstracto (la filosofía educativa) hasta lo más concreto (la planeación que hace cada docente en su aula).', text:'Ordena los elementos del currículo de lo más abstracto a lo más concreto:', items:['Filosofía educativa','Plan de estudios','Programas sintéticos','Programas analíticos (codiseño)'], correct:[0,1,2,3]},
+  {id:19, type:'ordenamiento', theme:1, case:'El Maestro Pedro Sánchez trabaja con su grupo de secundaria un proyecto sobre identidad cultural. Les explica que la identidad no es algo fijo ni único, sino que se construye en diferentes niveles que van desde lo más personal hasta lo más universal, y que todos estos niveles son importantes para formar ciudadanos conscientes y comprometidos.', text:'Ordena los niveles de identidad que se construyen en la NEM de lo particular a lo universal:', items:['Identidad personal','Identidad comunitaria','Identidad regional','Identidad nacional'], correct:[0,1,2,3]},
+  {id:20, type:'ordenamiento', theme:1, case:'La Maestra Rosa Martínez explica a los padres de familia en una reunión de inicio de ciclo escolar cómo ha cambiado la evaluación en la Nueva Escuela Mexicana. Les dice que ya no se trata solo de aplicar exámenes al final del bimestre, sino de acompañar todo el proceso de aprendizaje de sus hijos mediante diferentes momentos evaluativos.', text:'Ordena los momentos de la evaluación según la NEM:', items:['Inicio (diagnóstica)','Desarrollo (formativa)','Cierre (sumativa integradora)','Seguimiento (metacognición)'], correct:[0,1,2,3]},
+  {id:21, type:'relacion', theme:1, case:'El Maestro Jorge Castillo está preparando un examen de recuperación para sus alumnos de secundaria sobre los principios de la Nueva Escuela Mexicana. Para hacer el examen más significativo, decide presentar una actividad de relación de columnas donde los estudiantes deben conectar cada concepto con su definición correcta, demostrando así que han comprendido el significado de cada principio.', text:'Relaciona el principio de la NEM con su definición correcta:', left:['Comunidad como centro','Pertinencia cultural','Diálogo de saberes','Pensamiento crítico'], right:['La escuela gira en torno al bienestar colectivo','Adaptar contenidos al contexto local','Integrar saberes científicos y tradicionales','Analizar, cuestionar y transformar la realidad'], correct:[0,1,2,3]},
+  {id:22, type:'relacion', theme:1, case:'La Profesora Ana Lucía trabaja con sus alumnos de tercer grado de secundaria los fines de la educación establecidos en la Nueva Escuela Mexicana. Les presenta una actividad de emparejamiento donde deben relacionar cada fin con su descripción, para asegurar que comprendan no solo el nombre de cada fin, sino también su significado y alcance.', text:'Relaciona cada fin de la educación con su descripción:', left:['Cultura de paz','Pensamiento crítico','Transformación social','Inclusión'], right:['Resolver conflictos mediante diálogo','Cuestionar la realidad de forma fundamentada','Modificar estructuras injustas','Garantizar acceso y participación de todos'], correct:[0,1,2,3]},
+  {id:23, type:'relacion', theme:1, case:'El Director Carlos Mendoza capacita a sus docentes sobre los componentes de la excelencia educativa según la Nueva Escuela Mexicana. Les presenta un cuadro donde deben relacionar cada dimensión del desarrollo integral con su enfoque específico, para que comprendan cómo atender cada dimensión en su práctica docente cotidiana.', text:'Relaciona cada dimensión del desarrollo integral con su enfoque:', left:['Cognitivo','Socioemocional','Corporal y motor','Comunitario'], right:['Pensamiento, lenguaje, conocimiento','Emociones, relaciones, identidad','Cuerpo, salud, movimiento','Pertenencia, participación, solidaridad'], correct:[0,1,2,3]},
+  {id:24, type:'relacion', theme:1, case:'La Maestra Lupita Hernández explica a sus estudiantes de secundaria los ejes articuladores del Plan de Estudios 2022. Les dice que estos ejes son como hilos que atraviesan todos los campos formativos y conectan el currículo con problemáticas sociales contemporáneas. Les presenta una actividad donde deben relacionar cada eje con su propósito.', text:'Relaciona el eje articulador con su propósito:', left:['Vida saludable','Interculturalidad crítica','Pensamiento crítico','Igualdad de género'], right:['Bienestar físico, mental y social','Reconocer y valorar diversidades','Analizar críticamente la realidad','Eliminar estereotipos y discriminación'], correct:[0,1,2,3]},
+  {id:25, type:'relacion', theme:1, case:'El Profesor Daniel Ramírez trabaja con sus estudiantes los campos formativos del Plan de Estudios 2022. Les explica que cada campo agrupa varios saberes con una intención formativa común, y les pide que relacionen cada campo con los contenidos principales que integra.', text:'Relaciona el campo formativo con su contenido principal:', left:['Lenguajes','Saberes y Pensamiento Científico','Ética, Naturaleza y Sociedades','De lo Humano y lo Comunitario'], right:['Comunicación, arte, lenguas indígenas','Ciencias, matemáticas, tecnología','Historia, geografía, formación cívica','Identidad, salud, proyecto de vida'], correct:[0,1,2,3]},
+  {id:26, type:'relacion', theme:1, case:'La Maestra Patricia Flores explica las fases del Plan de Estudios 2022 a sus colegas docentes. Les dice que las fases agrupan grados escolares según características comunes de desarrollo, y les pide que relacionen cada fase con el nivel educativo correspondiente.', text:'Relaciona la fase con el nivel educativo correspondiente:', left:['Fase 1','Fase 2','Fase 3','Fase 4'], right:['Preescolar (0-5 años)','1° y 2° de primaria','3° a 6° de primaria','Secundaria'], correct:[0,1,2,3]},
+  {id:27, type:'relacion', theme:1, case:'El Director Roberto Jiménez trabaja con su consejo técnico los diferentes tipos de evaluación que propone la Nueva Escuela Mexicana. Les pide que relacionen cada tipo con su función específica para que comprendan cuándo y cómo utilizar cada una.', text:'Relaciona el tipo de evaluación con su función:', left:['Diagnóstica','Formativa','Sumativa','Autoevaluación'], right:['Identificar saberes previos','Acompañar el proceso de aprendizaje','Valorar logros al final','Reflexionar sobre el propio aprendizaje'], correct:[0,1,2,3]},
+  {id:28, type:'relacion', theme:1, case:'La Profesora Mónica Vargas explica a sus alumnos los agentes educativos que participan en la Nueva Escuela Mexicana. Les dice que la educación ya no es responsabilidad exclusiva del docente, sino que involucra a múltiples actores que cumplen funciones específicas.', text:'Relaciona cada agente con su función:', left:['Docentes','Familias','Comunidad','Autoridades educativas'], right:['Facilitadores del aprendizaje','Corresponsables de la educación','Participan en el codiseño','Garantizan el derecho a la educación'], correct:[0,1,2,3]},
+  {id:29, type:'relacion', theme:1, case:'El Maestro Javier Torres trabaja con sus alumnos los principios constitucionales de la educación establecidos en el artículo 3° de la Constitución Mexicana. Les pide que relacionen cada principio con su significado para que comprendan el marco legal de la educación en México.', text:'Relaciona el principio del Art. 3° con su significado:', left:['Universal','Laica','Gratuita','Obligatoria'], right:['Para todas las personas sin discriminación','Ajena a cualquier doctrina religiosa','Sin costo para las familias','Todos deben cursar educación básica'], correct:[0,1,2,3]},
+  {id:30, type:'relacion', theme:1, case:'La Directora Ana Ruiz explica las metodologías sociocríticas que propone la Nueva Escuela Mexicana para trabajar los campos formativos. Les dice que estas metodologías rompen con la enseñanza tradicional y proponen enfoques más activos y participativos.', text:'Relaciona la metodología con su enfoque principal:', left:['Aprendizaje Basado en Proyectos','Aprendizaje Servicio','Aprendizaje Basado en Indagación','Aprendizaje Basado en Problemas'], right:['Producir algo comunitariamente','Servir a la comunidad aprendiendo','Preguntar y descubrir','Resolver una situación problema'], correct:[0,1,2,3]},
+  {id:31, type:'complemento', theme:1, case:'La Maestra Elena está repasando con sus alumnos de tercer grado de secundaria los conceptos clave de la Nueva Escuela Mexicana antes del examen de recuperación. Les presenta una serie de oraciones incompletas que deben completar con las palabras correctas, lo que les obliga a recordar y comprender los conceptos fundamentales del modelo educativo.', text:'Completa: "La Nueva Escuela Mexicana tiene como centro de su acción pedagógica a ______."', options:['el libro de texto','la comunidad','el docente','la tecnología'], correct:1},
+  {id:32, type:'complemento', theme:1, case:'El Profesor Daniel trabaja con sus estudiantes los principios del Artículo 12 de la Ley General de Educación. Les explica que este artículo establece los principios rectores de la educación mexicana y que uno de los más importantes es el diálogo de saberes, que implica reconocer y valorar diferentes tipos de conocimiento.', text:'Completa: "El diálogo de saberes implica integrar los conocimientos ______ con los saberes ______ de los pueblos."', options:['científicos / tradicionales','libres / oficiales','urbanos / rurales','modernos / antiguos'], correct:0},
+  {id:33, type:'complemento', theme:1, case:'La Directora Mónica explica a los padres de familia en una reunión el concepto de excelencia educativa según la Nueva Escuela Mexicana. Les dice que muchas personas tienen una idea equivocada de lo que significa la excelencia, asociándola únicamente con calificaciones altas, cuando en realidad es un concepto mucho más amplio.', text:'Completa: "La excelencia educativa en la NEM no se reduce a ______, sino que busca el ______ de los estudiantes."', options:['calificaciones / desarrollo integral','memorización / éxito laboral','asistencia / comportamiento','uniforme / disciplina'], correct:0},
+  {id:34, type:'complemento', theme:1, case:'El Maestro Ricardo trabaja con sus alumnos los fines de la educación establecidos en la Nueva Escuela Mexicana. Les explica que estos fines no son independientes entre sí, sino que se relacionan y se construyen unos sobre otros para formar ciudadanos capaces de transformar su realidad.', text:'Completa: "Para lograr la ______ social, la NEM promueve el ______ crítico y la cultura de ______."', options:['transformación / pensamiento / paz','calificación / estudio / silencio','competencia / análisis / éxito','memorización / repetición / orden'], correct:0},
+  {id:35, type:'complemento', theme:1, case:'La Profesora Lupita explica el concepto de codiseño curricular a sus colegas docentes durante una jornada de Consejo Técnico Escolar. Les dice que el codiseño es uno de los aspectos más innovadores de la Nueva Escuela Mexicana, porque da autonomía a los docentes para adaptar el currículo.', text:'Completa: "El codiseño es la adaptación del programa sintético al contexto específico por parte de ______ en colaboración con ______."', options:['la SEP / los padres','los docentes / la comunidad','los directores / los supervisores','los alumnos / los libros'], correct:1},
+  {id:36, type:'complemento', theme:1, case:'El Director Carlos trabaja con su consejo técnico los ejes articuladores del Plan de Estudios 2022. Les explica que estos ejes no son contenidos aislados, sino perspectivas que atraviesan todo el currículo y conectan la escuela con la realidad social.', text:'Completa: "Los ejes articuladores son perspectivas que ______ el currículo y ______ los contenidos con la realidad social."', options:['integran / vinculan','eliminan / simplifican','dificultan / alejan','reducen / limitan'], correct:0},
+  {id:37, type:'complemento', theme:1, case:'La Maestra Patricia explica las fases del Plan de Estudios 2022 a los padres de familia. Les dice que las fases agrupan grados escolares según características comunes de desarrollo, y que esto permite respetar los diferentes ritmos de aprendizaje de los estudiantes.', text:'Completa: "Las fases contemplan procesos de ______ duración y respetan los ______ de aprendizaje de cada estudiante."', options:['larga / ritmos','corta / tiempos','media / niveles','breve / estilos'], correct:0},
+  {id:38, type:'complemento', theme:1, case:'El Profesor Javier trabaja con sus alumnos el concepto de evaluación formativa. Les explica que este tipo de evaluación es muy diferente a la evaluación tradicional que solo se enfoca en calificar al final del proceso.', text:'Completa: "La evaluación formativa se centra en el ______ del aprendizaje y no solo en el ______ final."', options:['proceso / resultado','inicio / final','error / acierto','examen / promedio'], correct:0},
+  {id:39, type:'complemento', theme:1, case:'La Directora Ana explica el concepto de escuela como centro de aprendizaje comunitario en una reunión con padres de familia y autoridades locales. Les dice que la escuela debe dejar de ser un espacio aislado y convertirse en un lugar de encuentro para toda la comunidad.', text:'Completa: "La escuela se convierte en un espacio de encuentro donde ______ participan activamente en la ______ educativa."', options:['solo los maestros / evaluación','docentes, familias y comunidad / construcción','los alumnos / memorización','las autoridades / supervisión'], correct:1},
+  {id:40, type:'complemento', theme:1, case:'El Maestro Luis cierra su capacitación sobre la Nueva Escuela Mexicana con una reflexión final sobre el tipo de ciudadanos que se busca formar. Les dice a los participantes que la NEM no busca formar personas pasivas que solo memoricen y repitan, sino ciudadanos activos y comprometidos.', text:'Completa: "La Nueva Escuela Mexicana busca formar ciudadanos ______, ______ y comprometidos con la transformación de su realidad."', options:['críticos / creativos','obedientes / disciplinados','competitivos / individuales','memorísticos / repetitivos'], correct:0}
+];
+
+// ============ TEMA 2: PLAN DE ESTUDIOS 2022 (40 preguntas con casos EXTENDIDOS) ============
+const tema2 = [
+  {id:101, type:'directo', theme:2, case:'El Maestro Arturo Mendoza imparte clases en una secundaria general ubicada en la zona metropolitana de Guadalajara. Al iniciar el ciclo escolar 2026, recibe el nuevo Plan de Estudios 2022 y, al revisarlo cuidadosamente, nota con sorpresa que ya no está organizado por asignaturas tradicionales como lo estaba acostumbrado (Español, Matemáticas, Ciencias, Historia por separado), sino por grandes áreas que agrupan varios saberes relacionados entre sí. Su director, quien participó en un curso de actualización sobre la Nueva Escuela Mexicana, le explica que este cambio busca evitar la fragmentación del conocimiento y promover una visión más integral del aprendizaje, donde los estudiantes puedan conectar diferentes saberes para comprender la realidad de manera más completa.', text:'¿Cómo se denominan estas grandes áreas que organizan el currículo en el Plan de Estudios 2022?', options:['Asignaturas troncales','Campos Formativos','Módulos profesionales','Unidades de aprendizaje'], correct:1},
+  {id:102, type:'directo', theme:2, case:'La Profesora Gabriela López trabaja en una escuela primaria multigrado en la comunidad de Ocosingo, Chiapas, una región con alta diversidad cultural y lingüística. Al revisar el Plan de Estudios 2022, descubre con agrado que su grupo, que atiende estudiantes de 3° y 4° grado simultáneamente, pertenece a una etapa que agrupa varios grados con base en características comunes de desarrollo cognitivo, socioemocional y físico. Esto le permite planear de manera más articulada, diseñando actividades que atiendan las necesidades de todos sus estudiantes sin tener que duplicar su trabajo para cada grado.', text:'¿A qué fase pertenece el grupo de 3° y 4° de primaria según el Plan de Estudios 2022?', options:['Fase 2','Fase 3','Fase 4','Fase 5'], correct:1},
+  {id:103, type:'directo', theme:2, case:'En una capacitación regional organizada por la supervisión escolar en el estado de Puebla, el asesor técnico pedagógico explica a los docentes que el Plan de Estudios 2022 incluye perspectivas transversales que atraviesan todos los campos formativos y no son contenidos aislados que se enseñan en una asignatura específica. Estas perspectivas conectan el currículo con problemáticas sociales contemporáneas como la igualdad de género, la vida saludable, la interculturalidad y el pensamiento crítico, permitiendo que los estudiantes analicen la realidad desde múltiples ángulos.', text:'¿Cómo se llaman estas perspectivas transversales en el Plan de Estudios 2022?', options:['Contenidos básicos','Ejes Articuladores','Temas transversales','Competencias genéricas'], correct:1},
+  {id:104, type:'directo', theme:2, case:'La Maestra Lucía Fernández trabaja en una secundaria técnica de la Ciudad de México. Al planear su proyecto integrador, debe considerar que el Plan de Estudios 2022 organiza los contenidos en diferentes niveles que van desde lo más general (lo que todos los estudiantes deben lograr al terminar la educación básica, independientemente de su contexto) hasta lo más específico (lo que se trabaja en cada grado y grupo particular). Debe identificar cuál es el nivel más general que establece las metas comunes para todos los estudiantes.', text:'¿Cuál es el nivel más general que establece lo que los estudiantes deben lograr al finalizar la educación básica?', options:['Aprendizajes clave','Perfil de Egreso','Programa sintético','Programa analítico'], correct:1},
+  {id:105, type:'directo', theme:2, case:'El Director Miguel Ángel organiza un taller de codiseño curricular con su consejo técnico escolar. Explica a los docentes que los programas que llegan de la SEP son generales y nacionales, pero que cada escuela debe adaptarlos a su contexto específico tomando en cuenta las necesidades, saberes, problemáticas y características de su comunidad. Les dice que este proceso de adaptación es uno de los aspectos más innovadores de la Nueva Escuela Mexicana.', text:'¿Cómo se llama el proceso mediante el cual los docentes adaptan los programas al contexto de su escuela?', options:['Estandarización curricular','Codiseño','Transposición didáctica','Planeación tradicional'], correct:1},
+  {id:106, type:'directo', theme:2, case:'La Profesora Sandra Ramírez imparte clases en una secundaria comunitaria del CONAFE en una zona rural de Durango, donde atiende a estudiantes de diferentes edades en un mismo grupo. Al revisar el Plan de Estudios 2022, nota que las fases no corresponden exactamente a grados escolares tradicionales, sino que agrupan grados con base en procesos de desarrollo y aprendizaje similares, lo que le permite atender mejor la diversidad de su grupo multigrado.', text:'¿Cuál es la intención pedagógica principal de organizar el currículo por fases?', options:['Acelerar el aprendizaje de los estudiantes','Respetar los ritmos de aprendizaje y procesos de larga duración','Facilitar la evaluación estandarizada nacional','Reducir la carga administrativa de los docentes'], correct:1},
+  {id:107, type:'directo', theme:2, case:'En una junta de Consejo Técnico Escolar, los docentes analizan el campo formativo "Saberes y Pensamiento Científico". El maestro de Matemáticas pregunta si este campo solo incluye las ciencias exactas como matemáticas y física, o si también abarca otras áreas. La asesora técnica le explica que este campo integra varios saberes con un enfoque común centrado en el desarrollo del pensamiento científico y matemático.', text:'¿Qué saberes integra el campo formativo "Saberes y Pensamiento Científico"?', options:['Solo matemáticas y física','Ciencias naturales, matemáticas y pensamiento científico','Solo ciencias biológicas','Tecnología y computación únicamente'], correct:1},
+  {id:108, type:'directo', theme:2, case:'El Maestro Fernando trabaja en una secundaria indígena de la región purépecha en Michoacán. Al planear su proyecto integrador, debe considerar uno de los ejes articuladores que busca reconocer, valorar e integrar las diversas culturas, lenguas y saberes que conviven en México, especialmente en contextos de diversidad como el suyo, donde coexisten la cultura purépecha y la cultura mestiza.', text:'¿A qué eje articulador se refiere esta descripción?', options:['Vida saludable','Interculturalidad crítica','Pensamiento crítico','Igualdad de género'], correct:1},
+  {id:109, type:'directo', theme:2, case:'La Directora Laura revisa cuidadosamente el Perfil de Egreso de la Educación Básica establecido en el Plan de Estudios 2022. Nota que este documento describe las características integrales que los estudiantes deben haber desarrollado al concluir su formación, incluyendo no solo conocimientos académicos, sino también habilidades, valores, actitudes y compromisos sociales. No es una simple lista de contenidos, sino un conjunto de rasgos que definen el tipo de ciudadano que la educación básica busca formar.', text:'¿Cuántos rasgos conforman el Perfil de Egreso de la Educación Básica según el Plan 2022?', options:['10 rasgos','15 rasgos','20 rasgos','25 rasgos'], correct:2},
+  {id:110, type:'directo', theme:2, case:'El Profesor Iván trabaja en una secundaria técnica impartiendo la asignatura de Tecnología. Al revisar el Plan de Estudios 2022, identifica que su materia ya no aparece como asignatura independiente como en planes anteriores, sino que forma parte de un campo formativo más amplio que agrupa varios saberes relacionados con el pensamiento científico y tecnológico.', text:'¿A qué campo formativo pertenece la asignatura de Tecnología en el Plan 2022?', options:['Lenguajes','De lo Humano y lo Comunitario','Saberes y Pensamiento Científico','Ética, Naturaleza y Sociedades'], correct:2},
+  {id:111, type:'ordenamiento', theme:2, case:'El Maestro Óscar explica a sus alumnos de la Escuela Normal Superior la estructura del currículo en la Nueva Escuela Mexicana. Les dice que es como un embudo: algo muy amplio al inicio que se va haciendo más específico conforme se acerca al aula y a la práctica docente cotidiana.', text:'Ordena los niveles de concreción curricular de lo MÁS GENERAL a lo MÁS ESPECÍFICO:', items:['Perfil de Egreso','Ejes Articuladores','Campos Formativos','Programas Analíticos (codiseño)'], correct:[0,1,2,3]},
+  {id:112, type:'ordenamiento', theme:2, case:'La Profesora Natalia estudia las fases del Plan de Estudios 2022 para su examen de admisión. Quiere comprender cómo se organiza la educación básica completa desde los primeros años de vida hasta el fin de la secundaria.', text:'Ordena las fases del Plan de Estudios 2022 en orden cronológico (de la más temprana a la más avanzada):', items:['Fase 1 (Preescolar)','Fase 2 (1° y 2° primaria)','Fase 3 (3° a 6° primaria)','Fase 4 (Secundaria)'], correct:[0,1,2,3]},
+  {id:113, type:'ordenamiento', theme:2, case:'El Director Héctor presenta a su consejo técnico los cuatro campos formativos del Plan de Estudios 2022. Les explica que cada uno agrupa distintos saberes con una intención formativa común y que juntos conforman la estructura curricular de la educación básica.', text:'Ordena los campos formativos según su aparición oficial en el Plan de Estudios 2022:', items:['Lenguajes','Saberes y Pensamiento Científico','Ética, Naturaleza y Sociedades','De lo Humano y lo Comunitario'], correct:[0,1,2,3]},
+  {id:114, type:'ordenamiento', theme:2, case:'La Maestra Verónica trabaja con sus alumnos los ejes articuladores del Plan de Estudios 2022. Les explica que son perspectivas que atraviesan todo el currículo y conectan la escuela con problemáticas sociales contemporáneas.', text:'Ordena los siguientes ejes articuladores según su listado oficial en el Plan 2022:', items:['Inclusión','Pensamiento crítico','Interculturalidad crítica','Vida saludable'], correct:[0,1,2,3]},
+  {id:115, type:'ordenamiento', theme:2, case:'El Profesor Emilio explica a sus estudiantes de secundaria el proceso de construcción del programa analítico en su escuela, que es el resultado del trabajo colaborativo del consejo técnico escolar.', text:'Ordena las fases del proceso de codiseño curricular:', items:['Diagnóstico del contexto','Identificación de problemáticas','Diseño de contenidos contextualizados','Implementación y evaluación'], correct:[0,1,2,3]},
+  {id:116, type:'ordenamiento', theme:2, case:'La Asesora Técnica Patricia capacita a los docentes sobre los componentes del currículo en la Nueva Escuela Mexicana.', text:'Ordena los componentes del currículo de lo más normativo a lo más operativo:', items:['Marco curricular nacional','Plan y programas sintéticos','Programa analítico de la escuela','Planeación didáctica del docente'], correct:[0,1,2,3]},
+  {id:117, type:'ordenamiento', theme:2, case:'El Maestro Daniel trabaja con su grupo la metodología de proyectos. Les explica los momentos que se viven al desarrollar un proyecto comunitario.', text:'Ordena los momentos del desarrollo de un proyecto comunitario:', items:['Planeación (identificación del problema)','Acción (desarrollo de actividades)','Intervención (aplicación en la comunidad)','Socialización (presentación de resultados)'], correct:[0,1,2,3]},
+  {id:118, type:'ordenamiento', theme:2, case:'La Directora Mónica explica a los padres de familia cómo se estructura la evaluación en la Nueva Escuela Mexicana.', text:'Ordena los momentos del proceso evaluativo según la NEM:', items:['Diagnóstico (saberes previos)','Formativo (seguimiento del proceso)','Sumativo (valoración de logros)','Metacognición (reflexión sobre lo aprendido)'], correct:[0,1,2,3]},
+  {id:119, type:'ordenamiento', theme:2, case:'El Profesor Luis trabaja con sus alumnos la estructura del campo formativo "Lenguajes".', text:'Ordena los componentes del campo formativo Lenguajes de lo más básico a lo más complejo:', items:['Lenguaje oral','Lectura','Escritura','Estudio y reflexión del lenguaje'], correct:[0,1,2,3]},
+  {id:120, type:'ordenamiento', theme:2, case:'La Maestra Andrea explica a su consejo técnico las metodologías sociocríticas que propone la NEM para trabajar los campos formativos.', text:'Ordena las metodologías según su enfoque principal (de lo más productivo a lo más reflexivo):', items:['Aprendizaje Basado en Proyectos comunitarios','Aprendizaje Basado en Indagación (STEM)','Aprendizaje Servicio','Aprendizaje Basado en Problemas'], correct:[0,1,2,3]},
+  {id:121, type:'relacion', theme:2, case:'El Maestro Carlos trabaja con sus alumnos de secundaria la estructura del Plan de Estudios 2022. Les pide que relacionen cada concepto con su definición correcta.', text:'Relaciona cada concepto con su definición:', left:['Perfil de Egreso','Campos Formativos','Ejes Articuladores','Fases'], right:['Rasgos que el estudiante debe lograr al terminar la educación básica','Agrupaciones de saberes con intención formativa','Perspectivas transversales del currículo','Agrupaciones de grados por procesos de desarrollo'], correct:[0,1,2,3]},
+  {id:122, type:'relacion', theme:2, case:'La Profesora Beatriz explica los campos formativos a sus estudiantes de la Escuela Normal.', text:'Relaciona cada campo formativo con los saberes que integra:', left:['Lenguajes','Saberes y Pensamiento Científico','Ética, Naturaleza y Sociedades','De lo Humano y lo Comunitario'], right:['Lengua materna, L2, inglés, arte','Ciencias, matemáticas, tecnología','Historia, geografía, formación cívica','Identidad, salud, vida digna, proyecto de vida'], correct:[0,1,2,3]},
+  {id:123, type:'relacion', theme:2, case:'El Director Fernando trabaja con su consejo técnico los ejes articuladores del Plan 2022.', text:'Relaciona cada eje articulador con su propósito principal:', left:['Inclusión','Pensamiento crítico','Interculturalidad crítica','Vida saludable'], right:['Eliminar barreras al aprendizaje y la participación','Analizar y transformar la realidad','Reconocer y valorar la diversidad cultural','Promover bienestar físico, mental y social'], correct:[0,1,2,3]},
+  {id:124, type:'relacion', theme:2, case:'La Maestra Sofía explica a sus alumnos las fases del Plan de Estudios 2022.', text:'Relaciona cada fase con el nivel y grados que comprende:', left:['Fase 1','Fase 2','Fase 3','Fase 4'], right:['Preescolar (0 a 5 años)','1° y 2° de primaria','3°, 4°, 5° y 6° de primaria','Secundaria (1°, 2° y 3°)'], correct:[0,1,2,3]},
+  {id:125, type:'relacion', theme:2, case:'El Profesor Ricardo trabaja con sus alumnos las metodologías sociocríticas.', text:'Relaciona cada metodología con el campo formativo al que se vincula principalmente:', left:['Proyectos comunitarios','Indagación STEM','Aprendizaje Servicio','Problemas'], right:['Ética, Naturaleza y Sociedades / De lo Humano','Saberes y Pensamiento Científico','Todos los campos','Todos los campos'], correct:[0,1,2,3]},
+  {id:126, type:'relacion', theme:2, case:'La Directora Laura explica los tipos de programas curriculares en la NEM.', text:'Relaciona cada tipo de programa con su característica:', left:['Marco Curricular Común','Programa Sintético','Programa Analítico','Planeación Didáctica'], right:['Filosofía y principios nacionales','Contenidos nacionales generales','Adaptación al contexto escolar','Propuesta concreta del docente para el aula'], correct:[0,1,2,3]},
+  {id:127, type:'relacion', theme:2, case:'El Maestro Iván trabaja con su grupo los componentes del campo formativo "Saberes y Pensamiento Científico".', text:'Relaciona cada componente con su enfoque:', left:['Pensamiento matemático','Pensamiento científico','Pensamiento tecnológico','Alfabetización científica'], right:['Resolución de problemas, modelación','Método científico, indagación','Diseño, innovación, técnicas','Comprensión de fenómenos naturales'], correct:[0,1,2,3]},
+  {id:128, type:'relacion', theme:2, case:'La Profesora Diana explica los rasgos del Perfil de Egreso.', text:'Relaciona cada rasgo del Perfil de Egreso con su descripción:', left:['Identidad','Pensamiento crítico','Convivencia','Aprecio artístico'], right:['Reconocerse como parte de la comunidad y nación','Analizar y cuestionar la realidad','Dialogar y colaborar con otros','Valorar y crear manifestaciones artísticas'], correct:[0,1,2,3]},
+  {id:129, type:'relacion', theme:2, case:'El Director Miguel trabaja con su consejo técnico las características de la evaluación en la NEM.', text:'Relaciona cada característica con su significado:', left:['Formativa','Procesual','Integral','Contextualizada'], right:['Acompaña el aprendizaje, no solo lo califica','Considera todo el proceso, no solo el final','Incluye dimensiones cognitivas, socioemocionales, etc.','Toma en cuenta el contexto del estudiante'], correct:[0,1,2,3]},
+  {id:130, type:'relacion', theme:2, case:'La Maestra Claudia explica a los padres de familia los agentes que participan en el currículo.', text:'Relaciona cada agente con su función en el Plan 2022:', left:['SEP','Autoridades locales','Consejo Técnico Escolar','Docentes'], right:['Emite el Marco Curricular Común','Adaptan el currículo a su entidad','Codiseñan el programa analítico','Contextualizan en el aula'], correct:[0,1,2,3]},
+  {id:131, type:'complemento', theme:2, case:'El Maestro Raúl estudia para el examen de admisión. Repasa los conceptos clave del Plan de Estudios 2022.', text:'Completa: "El Plan de Estudios 2022 organiza la educación básica en ______ fases que agrupan grados según procesos de ______ comunes."', options:['4 / desarrollo','6 / calificación','3 / edad','5 / evaluación'], correct:0},
+  {id:132, type:'complemento', theme:2, case:'La Profesora Ana trabaja con sus alumnos los campos formativos del Plan 2022.', text:'Completa: "Los campos formativos son ______ que agrupan diversos saberes con una ______ formativa común."', options:['asignaturas / evaluación','agrupaciones / intención','temas / memorización','módulos / calificación'], correct:1},
+  {id:133, type:'complemento', theme:2, case:'El Director Carlos explica el concepto de codiseño a su consejo técnico.', text:'Completa: "El codiseño es el proceso mediante el cual los ______ adaptan los programas sintéticos al ______ de su escuela y comunidad."', options:['alumnos / libro','docentes / contexto','padres / hogar','directores / reglamento'], correct:1},
+  {id:134, type:'complemento', theme:2, case:'La Maestra Lupita estudia los ejes articuladores del Plan 2022.', text:'Completa: "Los ejes articuladores son ______ que atraviesan todos los campos formativos y vinculan el currículo con ______ sociales actuales."', options:['asignaturas / contenidos','perspectivas / problemáticas','temas / libros','exámenes / calificaciones'], correct:1},
+  {id:135, type:'complemento', theme:2, case:'El Profesor Daniel explica el Perfil de Egreso a sus estudiantes.', text:'Completa: "El Perfil de Egreso describe los ______ que los estudiantes deben haber desarrollado al terminar la ______ Básica."', options:['contenidos / primaria','rasgos / educación','exámenes / secundaria','calificaciones / normal'], correct:1},
+  {id:136, type:'complemento', theme:2, case:'La Directora Mónica trabaja con su consejo técnico la metodología de proyectos.', text:'Completa: "Las metodologías ______ son enfoques didácticos que proponen el aprendizaje a través de la ______ con problemas reales de la comunidad."', options:['tradicionales / memorización','sociocríticas / interacción','conductistas / repetición','estandarizadas / evaluación'], correct:1},
+  {id:137, type:'complemento', theme:2, case:'El Maestro Fernando estudia el campo formativo "De lo Humano y lo Comunitario".', text:'Completa: "Este campo formativo se enfoca en la ______, la ______, la vida digna y el proyecto de vida de los estudiantes."', options:['memorización / disciplina','identidad / salud','calificación / evaluación','lectura / escritura'], correct:1},
+  {id:138, type:'complemento', theme:2, case:'La Profesora Sandra explica las características del currículo en la NEM.', text:'Completa: "El currículo de la NEM es ______, porque se adapta al contexto; ______, porque involucra a toda la comunidad; e ______, porque busca la transformación social."', options:['rígido / individual / tradicional','flexible / colectivo / intercultural','estándar / competitivo / memorístico','cerrado / exclusivo / tradicional'], correct:1},
+  {id:139, type:'complemento', theme:2, case:'El Director Roberto trabaja con su consejo técnico la evaluación en la NEM.', text:'Completa: "La evaluación en la NEM es ______ porque acompaña el proceso; ______ porque considera múltiples dimensiones; y ______ porque valora los logros al final."', options:['formativa / integral / sumativa','sumativa / simple / diagnóstica','diagnóstica / rígida / tradicional','tradicional / numérica / final'], correct:0},
+  {id:140, type:'complemento', theme:2, case:'La Maestra Verónica cierra su capacitación sobre el Plan de Estudios 2022.', text:'Completa: "El Plan de Estudios 2022 busca que los estudiantes desarrollen ______ complejos mediante la ______ de saberes y la participación ______."', options:['memorísticos / repetición / individual','pensamiento / integración / comunitaria','calificaciones / evaluación / individual','contenidos / memorización / pasiva'], correct:1}
+];
+
+// ============ TEMA 3: EXCELENCIA EDUCATIVA (40 preguntas con casos EXTENDIDOS) ============
+const tema3 = [
+  {id:201, type:'directo', theme:3, case:'La Directora Carmen de una secundaria en Guanajuato recibe los resultados de la evaluación interna del primer bimestre. Un maestro propone dar reconocimientos y estímulos solo a los 5 alumnos con mejor promedio académico, argumentando que esto motiva la competencia sana. Otro maestro sugiere reconocer también a quienes mostraron mayor esfuerzo, mejoraron su convivencia con los compañeros, desarrollaron habilidades artísticas o demostraron solidaridad, aunque sus calificaciones no sean las más altas. Se genera un intenso debate en el consejo técnico sobre qué tipo de reconocimientos son más apropiados.', text:'Según el concepto de excelencia educativa de la NEM, ¿cuál es la postura correcta?', options:['Solo reconocer calificaciones altas','Reconocer el desarrollo integral en todas las dimensiones','Reconocer solo el esfuerzo académico','No dar reconocimientos para evitar competencia'], correct:1},
+  {id:202, type:'directo', theme:3, case:'El Maestro Héctor nota que una de sus alumnas, Sofía, tiene excelentes calificaciones en Matemáticas (siempre obtiene 10), pero se aísla de sus compañeros, no participa en trabajos en equipo, muestra signos de ansiedad antes de los exámenes (taquicardia, sudoración) y ha expresado en su diario reflexivo que siente mucha presión por mantener el primer lugar. Decide implementar estrategias para atender su bienestar emocional sin descuidar su desarrollo académico.', text:'¿Qué dimensión del desarrollo integral está atendiendo el Maestro Héctor?', options:['Dimensión cognitiva','Dimensión socioemocional','Dimensión física','Dimensión artística'], correct:1},
+  {id:203, type:'directo', theme:3, case:'En una escuela primaria de Veracruz, el director propone eliminar las calificaciones numéricas tradicionales (del 5 al 10) y sustituirlas por descripciones cualitativas del proceso de aprendizaje de cada estudiante, donde se describa qué ha aprendido, qué le falta por aprender y qué estrategias puede utilizar para mejorar. Algunos padres se preocupan porque "no sabrán si sus hijos van bien" sin un número.', text:'¿Qué principio de la NEM sustenta esta propuesta?', options:['La evaluación debe ser formativa, no solo calificadora','Las calificaciones numéricas son indispensables','Los padres deben controlar el aprendizaje con números','La educación debe ser competitiva'], correct:0},
+  {id:204, type:'directo', theme:3, case:'La Profesora Lucía trabaja con un estudiante que tiene dificultades para leer. En lugar de reprobarlo o dejarlo atrás, diseña un plan personalizado que incluye lectura en voz alta diaria, uso de audiolibros, actividades lúdicas con letras y palabras, y sesiones de tutoría entre pares. Después de tres meses de trabajo constante, el estudiante mejora significativamente su fluidez lectora.', text:'¿Qué concepto de excelencia educativa se evidencia en esta acción?', options:['Excelencia como estandarización','Excelencia como acompañamiento del proceso','Excelencia como selección de los mejores','Excelencia como memorización'], correct:1},
+  {id:205, type:'directo', theme:3, case:'El Maestro Roberto organiza en su escuela una feria donde los estudiantes muestran no solo sus trabajos académicos tradicionales, sino también proyectos artísticos (pintura, música, teatro), deportivos (torneos, demostraciones), de convivencia (campañas contra el bullying) y de servicio comunitario (huerto escolar, recolección de basura). Los padres participan como jueces en todas las categorías, valorando el desarrollo integral.', text:'¿Qué visión de excelencia educativa promueve el Maestro Roberto?', options:['Excelencia académica tradicional','Excelencia integral y comunitaria','Excelencia competitiva','Excelencia individualista'], correct:1},
+  {id:206, type:'directo', theme:3, case:'Una maestra de secundaria detecta que varios estudiantes tienen bajo rendimiento académico. Al investigar las causas, descubre que muchos no desayunan antes de venir a la escuela, tienen problemas familiares (divorcios, violencia intrafamiliar) o sufren bullying de sus compañeros. Propone a la escuela implementar un programa de bienestar integral que atienda estas causas.', text:'¿Qué dimensión del desarrollo integral se está atendiendo prioritariamente?', options:['Solo la cognitiva','La socioemocional y comunitaria','Solo la física','Solo la artística'], correct:1},
+  {id:207, type:'directo', theme:3, case:'El Director Fernando implementa en su escuela un sistema donde los estudiantes se autoevalúan reflexionando sobre su propio aprendizaje, coevalúan con sus compañeros mediante rúbricas compartidas, y reciben retroalimentación constante y constructiva del docente, en lugar de solo recibir una calificación numérica al final del bimestre.', text:'¿Qué tipo de evaluación promueve la NEM?', options:['Evaluación sumativa tradicional','Evaluación formativa integral','Evaluación estandarizada nacional','Evaluación competitiva entre alumnos'], correct:1},
+  {id:208, type:'directo', theme:3, case:'La Profesora Ana trabaja en una zona rural donde muchos estudiantes ayudan a sus familias en el campo desde temprana edad. En lugar de considerar esto como una limitante que afecta el rendimiento académico, integra estos saberes prácticos (cálculo de áreas de cultivo, conocimiento de ciclos naturales, manejo de herramientas) en sus clases de Ciencias y Matemáticas.', text:'¿Qué principio de excelencia educativa aplica?', options:['Estandarización del aprendizaje','Pertinencia cultural y contextual','Competitividad académica','Memorización de contenidos'], correct:1},
+  {id:209, type:'directo', theme:3, case:'Un estudiante de secundaria tiene dificultades para aprender Matemáticas de forma tradicional (no comprende las explicaciones del pizarrón), pero demuestra gran habilidad para resolver problemas prácticos de construcción y mecánica que observa en el taller de su padre. El docente adapta sus estrategias para aprovechar esta fortaleza.', text:'¿Qué concepto de la NEM se aplica?', options:['Homogeneización del aprendizaje','Respeto a los ritmos y estilos de aprendizaje','Selección de los más aptos','Estandarización curricular'], correct:1},
+  {id:210, type:'directo', theme:3, case:'La escuela organiza un proyecto donde los estudiantes investigan problemas reales de su comunidad (contaminación del río local, violencia familiar, desnutrición infantil) y proponen soluciones fundamentadas que presentan ante las autoridades. El aprendizaje se evalúa por el impacto real en la comunidad, no solo por un examen escrito.', text:'¿Qué tipo de excelencia educativa se promueve?', options:['Excelencia académica tradicional','Excelencia con impacto social','Excelencia competitiva','Excelencia memorística'], correct:1},
+  {id:211, type:'ordenamiento', theme:3, case:'El Maestro Carlos explica a sus colegas los componentes del desarrollo integral según la NEM.', text:'Ordena las dimensiones del desarrollo integral de lo individual a lo colectivo:', items:['Desarrollo cognitivo','Desarrollo socioemocional','Desarrollo corporal','Desarrollo comunitario'], correct:[0,1,2,3]},
+  {id:212, type:'ordenamiento', theme:3, case:'La Directora María presenta el proceso de evaluación formativa a los padres de familia.', text:'Ordena los momentos de la evaluación formativa:', items:['Diagnóstico de saberes previos','Acompañamiento durante el proceso','Retroalimentación continua','Valoración integral final'], correct:[0,1,2,3]},
+  {id:213, type:'ordenamiento', theme:3, case:'El Profesor Luis explica cómo se construye la excelencia educativa en la NEM.', text:'Ordena los elementos de la excelencia educativa de lo individual a lo social:', items:['Desarrollo de habilidades cognitivas','Desarrollo socioemocional','Participación comunitaria','Transformación social'], correct:[0,1,2,3]},
+  {id:214, type:'ordenamiento', theme:3, case:'La Maestra Patricia diseña una secuencia didáctica basada en el desarrollo integral.', text:'Ordena los aspectos a considerar en la planeación:', items:['Diagnóstico del contexto del estudiante','Definición de aprendizajes esperados','Selección de estrategias diversificadas','Evaluación formativa continua'], correct:[0,1,2,3]},
+  {id:215, type:'ordenamiento', theme:3, case:'El Director Jorge implementa un programa de bienestar escolar.', text:'Ordena las fases de implementación:', items:['Diagnóstico de necesidades','Diseño del programa','Implementación','Evaluación de impacto'], correct:[0,1,2,3]},
+  {id:216, type:'ordenamiento', theme:3, case:'La Profesora Sofía trabaja la autoevaluación con sus estudiantes.', text:'Ordena los pasos de la autoevaluación:', items:['Reflexión sobre el propio aprendizaje','Identificación de fortalezas','Identificación de áreas de mejora','Plan de acción para mejorar'], correct:[0,1,2,3]},
+  {id:217, type:'ordenamiento', theme:3, case:'El Maestro Daniel explica los tipos de evaluación en la NEM.', text:'Ordena los tipos de evaluación según su momento:', items:['Evaluación diagnóstica (inicio)','Evaluación formativa (proceso)','Evaluación sumativa (cierre)','Evaluación de seguimiento (metacognición)'], correct:[0,1,2,3]},
+  {id:218, type:'ordenamiento', theme:3, case:'La Directora Carmen presenta el concepto de excelencia educativa a su consejo técnico.', text:'Ordena los elementos de la excelencia educativa de lo más básico a lo más complejo:', items:['Adquisición de conocimientos','Desarrollo de habilidades','Formación de valores','Compromiso social'], correct:[0,1,2,3]},
+  {id:219, type:'ordenamiento', theme:3, case:'El Profesor Iván trabaja con sus alumnos el desarrollo de habilidades socioemocionales.', text:'Ordena las habilidades socioemocionales según su complejidad:', items:['Reconocimiento de emociones propias','Regulación emocional','Empatía hacia otros','Resolución colaborativa de conflictos'], correct:[0,1,2,3]},
+  {id:220, type:'ordenamiento', theme:3, case:'La Maestra Elena diseña un proyecto de aprendizaje servicio.', text:'Ordena las fases del aprendizaje servicio:', items:['Identificación de necesidad comunitaria','Planeación del servicio','Acción y servicio','Reflexión y evaluación'], correct:[0,1,2,3]},
+  {id:221, type:'relacion', theme:3, case:'El Maestro Roberto capacita a sus colegas sobre las dimensiones del desarrollo integral.', text:'Relaciona cada dimensión con su descripción:', left:['Dimensión cognitiva','Dimensión socioemocional','Dimensión corporal','Dimensión comunitaria'], right:['Pensamiento, lenguaje, resolución de problemas','Emociones, relaciones, identidad','Cuerpo, salud, movimiento','Pertenencia, participación, solidaridad'], correct:[0,1,2,3]},
+  {id:222, type:'relacion', theme:3, case:'La Directora Laura explica los tipos de evaluación.', text:'Relaciona cada tipo de evaluación con su propósito:', left:['Diagnóstica','Formativa','Sumativa','Autoevaluación'], right:['Identificar saberes previos','Acompañar el proceso','Valorar logros finales','Reflexión sobre el propio aprendizaje'], correct:[0,1,2,3]},
+  {id:223, type:'relacion', theme:3, case:'El Profesor Miguel trabaja con sus alumnos las habilidades socioemocionales.', text:'Relaciona cada habilidad con su descripción:', left:['Autoconocimiento','Autorregulación','Empatía','Colaboración'], right:['Reconocer propias emociones y fortalezas','Controlar impulsos y manejar estrés','Comprender emociones de otros','Trabajar en equipo hacia metas comunes'], correct:[0,1,2,3]},
+  {id:224, type:'relacion', theme:3, case:'La Maestra Patricia explica los principios de la evaluación formativa.', text:'Relaciona cada principio con su significado:', left:['Continua','Integral','Contextualizada','Formativa'], right:['Se realiza durante todo el proceso','Considera todas las dimensiones del estudiante','Toma en cuenta el contexto','Busca mejorar el aprendizaje, no solo calificar'], correct:[0,1,2,3]},
+  {id:225, type:'relacion', theme:3, case:'El Director Fernando presenta el programa de bienestar escolar.', text:'Relaciona cada componente del bienestar con su acción:', left:['Bienestar físico','Bienestar emocional','Bienestar social','Bienestar académico'], right:['Actividad física, alimentación saludable','Manejo de emociones, reducción de estrés','Convivencia sana, inclusión','Aprendizaje significativo, motivación'], correct:[0,1,2,3]},
+  {id:226, type:'relacion', theme:3, case:'La Profesora Ana trabaja con sus alumnos la metacognición.', text:'Relaciona cada estrategia metacognitiva con su propósito:', left:['Planificación','Monitoreo','Evaluación','Reflexión'], right:['Definir cómo abordar una tarea','Verificar el avance durante la tarea','Valorar los resultados obtenidos','Analizar qué se aprendió y cómo'], correct:[0,1,2,3]},
+  {id:227, type:'relacion', theme:3, case:'El Maestro Carlos explica las metodologías activas.', text:'Relaciona cada metodología con su característica:', left:['Aprendizaje basado en proyectos','Aprendizaje servicio','Aprendizaje colaborativo','Aula invertida'], right:['Resolver un problema real creando un producto','Servir a la comunidad mientras se aprende','Trabajar en equipo para construir conocimiento','Estudiar en casa y practicar en clase'], correct:[0,1,2,3]},
+  {id:228, type:'relacion', theme:3, case:'La Directora Sofía presenta los rasgos del perfil de egreso relacionados con la excelencia.', text:'Relaciona cada rasgo con su descripción:', left:['Pensamiento crítico','Aprendizaje permanente','Colaboración','Responsabilidad social'], right:['Analizar y cuestionar la realidad','Aprender a lo largo de la vida','Trabajar con otros hacia metas comunes','Contribuir al bien común'], correct:[0,1,2,3]},
+  {id:229, type:'relacion', theme:3, case:'El Profesor Luis trabaja con sus alumnos la gestión emocional.', text:'Relaciona cada emoción con su función:', left:['Alegría','Tristeza','Enojo','Miedo'], right:['Motiva y fortalece vínculos','Procesa pérdidas y genera empatía','Señala injusticias y motiva cambios','Protege ante peligros reales'], correct:[0,1,2,3]},
+  {id:230, type:'relacion', theme:3, case:'La Maestra Elena explica los agentes que participan en la evaluación formativa.', text:'Relaciona cada agente con su rol:', left:['Docente','Estudiante','Familia','Comunidad'], right:['Diseña y acompaña la evaluación','Participa en auto y coevaluación','Apoya el aprendizaje en casa','Contextualiza y valida el aprendizaje'], correct:[0,1,2,3]},
+  {id:231, type:'complemento', theme:3, case:'El Maestro Raúl estudia los conceptos de excelencia educativa en la NEM.', text:'Completa: "La excelencia educativa en la NEM no se reduce a ______, sino que busca el ______ de los estudiantes en todas sus dimensiones."', options:['calificaciones / desarrollo integral','memorización / éxito laboral','asistencia / comportamiento','uniforme / disciplina'], correct:0},
+  {id:232, type:'complemento', theme:3, case:'La Profesora Ana trabaja con sus alumnos el concepto de evaluación formativa.', text:'Completa: "La evaluación formativa acompaña el ______ del aprendizaje y proporciona ______ constante para mejorar."', options:['proceso / retroalimentación','final / calificación','inicio / diagnóstico','examen / promedio'], correct:0},
+  {id:233, type:'complemento', theme:3, case:'El Director Carlos explica el desarrollo integral a su consejo técnico.', text:'Completa: "El desarrollo integral incluye las dimensiones ______, ______, corporal y comunitaria."', options:['cognitiva / socioemocional','académica / deportiva','teórica / práctica','individual / grupal'], correct:0},
+  {id:234, type:'complemento', theme:3, case:'La Maestra Lupita trabaja la autoevaluación con sus estudiantes.', text:'Completa: "La autoevaluación permite al estudiante ______ sobre su propio ______ y identificar áreas de mejora."', options:['reflexionar / aprendizaje','calificar / examen','competir / grupo','memorizar / contenido'], correct:0},
+  {id:235, type:'complemento', theme:3, case:'El Profesor Daniel explica el concepto de bienestar escolar.', text:'Completa: "El bienestar escolar incluye el bienestar ______, ______, social y académico de los estudiantes."', options:['físico / emocional','económico / familiar','laboral / profesional','digital / tecnológico'], correct:0},
+  {id:236, type:'complemento', theme:3, case:'La Directora Mónica trabaja con su equipo el concepto de inclusión educativa.', text:'Completa: "La inclusión educativa busca eliminar ______ al aprendizaje y garantizar la ______ de todos los estudiantes."', options:['barreras / participación','calificaciones / competencia','exámenes / memorización','tareas / disciplina'], correct:0},
+  {id:237, type:'complemento', theme:3, case:'El Maestro Fernando estudia las habilidades socioemocionales.', text:'Completa: "Las habilidades socioemocionales incluyen el ______ emocional, la ______ y la resolución colaborativa de conflictos."', options:['reconocimiento / empatía','control / competencia','ocultamiento / individualismo','ignorancia / aislamiento'], correct:0},
+  {id:238, type:'complemento', theme:3, case:'La Profesora Sandra explica la diferencia entre evaluación tradicional y formativa.', text:'Completa: "Mientras la evaluación tradicional se centra en el ______, la evaluación formativa se centra en el ______."', options:['resultado / proceso','examen / libro','promedio / asistencia','castigo / premio'], correct:0},
+  {id:239, type:'complemento', theme:3, case:'El Director Roberto presenta el proyecto de excelencia educativa de su escuela.', text:'Completa: "Nuestro proyecto busca que los estudiantes desarrollen ______ complejos mediante la ______ de saberes y la participación ______."', options:['pensamientos / integración / comunitaria','memorizaciones / repetición / individual','calificaciones / evaluación / competitiva','contenidos / memorización / pasiva'], correct:0},
+  {id:240, type:'complemento', theme:3, case:'La Maestra Verónica cierra su capacitación sobre excelencia educativa.', text:'Completa: "La excelencia educativa en la NEM busca formar ciudadanos ______, ______ y comprometidos con la transformación de su realidad."', options:['críticos / creativos','obedientes / disciplinados','competitivos / individuales','memorísticos / repetitivos'], correct:0}
+];
+
+// ============ TEMA 4: CENTRO DE APRENDIZAJE COMUNITARIO (40 preguntas con casos EXTENDIDOS) ============
+const tema4 = [
+  {id:301, type:'directo', theme:4, case:'La escuela primaria "Benito Juárez" de una comunidad rural de Oaxaca abre sus puertas los fines de semana para ofrecer talleres de huerto urbano donde las familias aprenden técnicas de agricultura sustentable, proyección de películas documentales en lengua indígena seguidas de círculos de reflexión, y asambleas comunitarias donde se discuten los problemas de la comunidad. Los padres participan activamente en la organización y los abuelos comparten sus saberes tradicionales.', text:'¿Qué concepto de la Ley General de Educación se evidencia en esta acción?', options:['Escuela como centro de calificación','Escuela como Centro de Aprendizaje Comunitario','Escuela como academia elitista','Escuela como institución aislada'], correct:1},
+  {id:302, type:'directo', theme:4, case:'El Director Miguel de una secundaria en Chiapas organiza una reunión con padres de familia, líderes comunitarios, autoridades tradicionales y representantes de organizaciones civiles para diseñar un proyecto escolar que atienda la problemática de la desnutrición infantil en la comunidad. Todos participan en la toma de decisiones y se comprometen a aportar recursos y conocimientos.', text:'¿Qué principio de la NEM se aplica?', options:['Aislamiento escolar','Participación comunitaria en la educación','Competitividad entre escuelas','Estandarización curricular'], correct:1},
+  {id:303, type:'directo', theme:4, case:'La Profesora Lucía trabaja en una telesecundaria donde los estudiantes investigan problemas reales de su comunidad (contaminación del río por actividades industriales, pérdida de tradiciones culturales por la migración, violencia familiar) y proponen soluciones fundamentadas que presentan ante las autoridades locales en un foro comunitario.', text:'¿Qué rol de la escuela promueve la NEM?', options:['Escuela como espacio aislado','Escuela como agente de transformación comunitaria','Escuela como centro de memorización','Escuela como institución burocrática'], correct:1},
+  {id:304, type:'directo', theme:4, case:'En una comunidad maya de Yucatán, la escuela primaria incorpora a los abuelos como "maestros comunitarios" que enseñan a los estudiantes sobre plantas medicinales (sus propiedades y usos), astronomía tradicional (observación de estrellas para la agricultura) y técnicas agrícolas ancestrales (sistema de milpa).', text:'¿Qué principio de la NEM se evidencia?', options:['Estandarización del conocimiento','Diálogo de saberes comunitarios','Memorización de contenidos','Competitividad académica'], correct:1},
+  {id:305, type:'directo', theme:4, case:'El Maestro Roberto organiza en su escuela un "tianguis de saberes" donde estudiantes, padres y comunidad intercambian conocimientos sobre cocina tradicional (recetas ancestrales), artesanías (técnicas de tejido y alfarería), tecnología (uso de herramientas digitales) y ciencias (experimentos sencillos).', text:'¿Qué concepto de la NEM se promueve?', options:['Educación homogénea','Comunidad como centro de aprendizaje','Educación elitista','Educación memorística'], correct:1},
+  {id:306, type:'directo', theme:4, case:'La escuela secundaria de una comunidad urbana marginada abre sus instalaciones para ofrecer cursos de alfabetización digital para adultos mayores, talleres de prevención de violencia para familias, y espacios de recreación familiar los fines de semana.', text:'¿Qué función de la escuela promueve la NEM?', options:['Función exclusiva de educación formal','Función de centro comunitario integral','Función de selección académica','Función de control social'], correct:1},
+  {id:307, type:'directo', theme:4, case:'El Director Fernando implementa en su escuela un "consejo escolar comunitario" integrado por docentes, padres de familia, estudiantes y líderes comunitarios que participan en la toma de decisiones sobre el proyecto escolar, la distribución de recursos y la evaluación de resultados.', text:'¿Qué principio de gobernanza escolar aplica?', options:['Gobernanza vertical','Gobernanza participativa y comunitaria','Gobernanza elitista','Gobernanza burocrática'], correct:1},
+  {id:308, type:'directo', theme:4, case:'La Profesora Ana trabaja en una escuela donde los estudiantes realizan "caminatas de aprendizaje" por la comunidad para identificar problemas ambientales, entrevistar a adultos mayores sobre la historia local y documentar tradiciones culturales que están en riesgo de perderse.', text:'¿Qué metodología de la NEM se aplica?', options:['Aprendizaje en aula cerrada','Aprendizaje situado en la comunidad','Aprendizaje memorístico','Aprendizaje estandarizado'], correct:1},
+  {id:309, type:'directo', theme:4, case:'La escuela organiza una "feria de saberes comunitarios" donde los estudiantes presentan proyectos que integran conocimientos escolares (matemáticas, ciencias, historia) con saberes tradicionales de la comunidad (agricultura, medicina natural, artesanías, astronomía).', text:'¿Qué concepto de la NEM se evidencia?', options:['Separación entre escuela y comunidad','Integración de saberes escolares y comunitarios','Competencia entre saberes','Jerarquía de conocimientos'], correct:1},
+  {id:310, type:'directo', theme:4, case:'El Maestro Carlos trabaja en una escuela donde los padres participan activamente en el "codiseño curricular", adaptando los contenidos nacionales al contexto local (historia regional, problemas ambientales locales, tradiciones culturales, lengua originaria).', text:'¿Qué proceso de la NEM se aplica?', options:['Estandarización curricular','Codiseño curricular comunitario','Memorización de contenidos','Competitividad académica'], correct:1},
+  {id:311, type:'ordenamiento', theme:4, case:'El Director Jorge explica a su consejo técnico cómo transformar la escuela en un Centro de Aprendizaje Comunitario.', text:'Ordena los pasos para construir una escuela comunitaria:', items:['Diagnóstico participativo de la comunidad','Diseño colaborativo del proyecto escolar','Implementación con participación comunitaria','Evaluación y reflexión colectiva'], correct:[0,1,2,3]},
+  {id:312, type:'ordenamiento', theme:4, case:'La Profesora María organiza un proyecto de aprendizaje servicio con sus estudiantes.', text:'Ordena las fases del aprendizaje servicio comunitario:', items:['Identificación de necesidad comunitaria','Planeación colaborativa del servicio','Acción y servicio a la comunidad','Reflexión y evaluación del impacto'], correct:[0,1,2,3]},
+  {id:313, type:'ordenamiento', theme:4, case:'El Maestro Luis explica cómo integrar los saberes comunitarios en el currículo.', text:'Ordena los pasos para integrar saberes comunitarios:', items:['Identificación de saberes locales','Diálogo con portadores de saberes','Integración en la planeación didáctica','Socialización y validación comunitaria'], correct:[0,1,2,3]},
+  {id:314, type:'ordenamiento', theme:4, case:'La Directora Sofía presenta el modelo de gobernanza escolar participativa.', text:'Ordena los niveles de participación comunitaria:', items:['Información a la comunidad','Consulta y opinión','Decisión colaborativa','Cogestión del proyecto escolar'], correct:[0,1,2,3]},
+  {id:315, type:'ordenamiento', theme:4, case:'El Profesor Iván trabaja con sus alumnos un proyecto de investigación comunitaria.', text:'Ordena las fases de la investigación comunitaria:', items:['Observación y diagnóstico','Formulación de preguntas','Investigación y análisis','Presentación de resultados a la comunidad'], correct:[0,1,2,3]},
+  {id:316, type:'ordenamiento', theme:4, case:'La Maestra Patricia organiza una asamblea escolar comunitaria.', text:'Ordena los momentos de una asamblea comunitaria:', items:['Apertura y bienvenida','Presentación de temas','Diálogo y construcción colectiva','Acuerdos y compromisos'], correct:[0,1,2,3]},
+  {id:317, type:'ordenamiento', theme:4, case:'El Director Carlos implementa un programa de vinculación escuela-comunidad.', text:'Ordena las etapas de vinculación:', items:['Diagnóstico de necesidades mutuas','Diseño de acciones conjuntas','Implementación colaborativa','Evaluación del impacto comunitario'], correct:[0,1,2,3]},
+  {id:318, type:'ordenamiento', theme:4, case:'La Profesora Elena trabaja con sus alumnos el concepto de territorio y comunidad.', text:'Ordena los niveles de identidad comunitaria:', items:['Identidad personal','Identidad familiar','Identidad local','Identidad regional y nacional'], correct:[0,1,2,3]},
+  {id:319, type:'ordenamiento', theme:4, case:'El Maestro Daniel organiza un proyecto de recuperación de tradiciones comunitarias.', text:'Ordena las fases de recuperación de tradiciones:', items:['Identificación de tradiciones locales','Documentación con adultos mayores','Integración en el currículo','Transmisión a nuevas generaciones'], correct:[0,1,2,3]},
+  {id:320, type:'ordenamiento', theme:4, case:'La Directora Laura presenta el modelo de escuela comunitaria a los padres de familia.', text:'Ordena los componentes de una escuela comunitaria:', items:['Apertura de espacios a la comunidad','Participación en la toma de decisiones','Aprendizaje situado en el territorio','Transformación social conjunta'], correct:[0,1,2,3]},
+  {id:321, type:'relacion', theme:4, case:'El Maestro Roberto explica los conceptos clave de la escuela como Centro de Aprendizaje Comunitario.', text:'Relaciona cada concepto con su descripción:', left:['Centro de Aprendizaje Comunitario','Codiseño curricular','Diálogo de saberes','Aprendizaje situado'], right:['Escuela abierta a la comunidad','Adaptación del currículo al contexto','Integración de saberes escolares y tradicionales','Aprendizaje en el territorio y contexto real'], correct:[0,1,2,3]},
+  {id:322, type:'relacion', theme:4, case:'La Profesora Ana trabaja con sus alumnos los agentes educativos de la comunidad.', text:'Relaciona cada agente con su rol:', left:['Docentes','Familias','Líderes comunitarios','Autoridades locales'], right:['Facilitadores del aprendizaje','Corresponsables de la educación','Portadores de saberes tradicionales','Garantizan derechos y recursos'], correct:[0,1,2,3]},
+  {id:323, type:'relacion', theme:4, case:'El Director Fernando explica las formas de participación comunitaria.', text:'Relaciona cada forma de participación con su nivel:', left:['Asamblea comunitaria','Consejo escolar','Comités de trabajo','Proyectos colaborativos'], right:['Máxima instancia de decisión','Órgano de gobierno escolar','Grupos de acción específica','Aprendizaje servicio conjunto'], correct:[0,1,2,3]},
+  {id:324, type:'relacion', theme:4, case:'La Maestra Lucía trabaja con sus alumnos los saberes comunitarios.', text:'Relaciona cada tipo de saber con su fuente:', left:['Saberes agrícolas','Saberes medicinales','Saberes astronómicos','Saberes artesanales'], right:['Abuelos campesinos','Curanderos y parteras','Observación ancestral del cielo','Artesanos y tejedores'], correct:[0,1,2,3]},
+  {id:325, type:'relacion', theme:4, case:'El Profesor Miguel explica las metodologías comunitarias.', text:'Relaciona cada metodología con su característica:', left:['Investigación-acción participativa','Aprendizaje servicio','Etnografía educativa','Pedagogía de la tierra'], right:['Comunidad investiga y transforma','Servir aprendiendo','Observar y comprender la cultura','Aprender de y con la naturaleza'], correct:[0,1,2,3]},
+  {id:326, type:'relacion', theme:4, case:'La Directora Sofía presenta los espacios de la escuela comunitaria.', text:'Relaciona cada espacio con su función:', left:['Aula abierta','Biblioteca comunitaria','Huerto escolar','Taller de saberes'], right:['Aprendizaje flexible y participativo','Acceso al conocimiento para todos','Producción de alimentos y aprendizaje','Intercambio de conocimientos prácticos'], correct:[0,1,2,3]},
+  {id:327, type:'relacion', theme:4, case:'El Maestro Carlos trabaja con sus alumnos la identidad comunitaria.', text:'Relaciona cada elemento de identidad con su manifestación:', left:['Lengua','Tradiciones','Territorio','Historia'], right:['Idioma materno y lenguas originarias','Fiestas, rituales, costumbres','Espacio geográfico y simbólico','Memoria colectiva y narrativas'], correct:[0,1,2,3]},
+  {id:328, type:'relacion', theme:4, case:'La Profesora Patricia explica los principios de la educación comunitaria.', text:'Relaciona cada principio con su significado:', left:['Pertinencia cultural','Participación','Reciprocidad','Transformación'], right:['Adaptación al contexto cultural','Involucramiento activo de todos','Intercambio mutuo de saberes','Cambio social positivo'], correct:[0,1,2,3]},
+  {id:329, type:'relacion', theme:4, case:'El Director Iván presenta los logros de la escuela comunitaria.', text:'Relaciona cada logro con su indicador:', left:['Aprendizaje significativo','Participación comunitaria','Pertinencia cultural','Impacto social'], right:['Estudiantes aplican conocimientos en contextos reales','Alto involucramiento de familias y comunidad','Integración de saberes locales','Mejora de condiciones de vida'], correct:[0,1,2,3]},
+  {id:330, type:'relacion', theme:4, case:'La Maestra Elena trabaja con sus alumnos la documentación de saberes comunitarios.', text:'Relaciona cada técnica de documentación con su uso:', left:['Entrevista','Observación participante','Registro fotográfico','Narrativa oral'], right:['Conversar con portadores de saberes','Vivir y registrar prácticas culturales','Documentar visualmente procesos','Contar historias y experiencias'], correct:[0,1,2,3]},
+  {id:331, type:'complemento', theme:4, case:'El Maestro Raúl estudia el concepto de escuela como Centro de Aprendizaje Comunitario.', text:'Completa: "La escuela como Centro de Aprendizaje Comunitario se abre a la ______ y se convierte en espacio de encuentro para la construcción colectiva del ______."', options:['comunidad / conocimiento','competencia / éxito','memorización / contenido','aislamiento / control'], correct:0},
+  {id:332, type:'complemento', theme:4, case:'La Profesora Ana trabaja con sus alumnos el concepto de codiseño curricular.', text:'Completa: "El codiseño curricular es la adaptación del programa nacional al ______ local, realizada por los ______ en colaboración con la comunidad."', options:['contexto / docentes','libro / alumnos','examen / padres','calendario / directores'], correct:0},
+  {id:333, type:'complemento', theme:4, case:'El Director Carlos explica el diálogo de saberes.', text:'Completa: "El diálogo de saberes implica integrar los conocimientos ______ con los saberes ______ de los pueblos y comunidades."', options:['científicos / tradicionales','libres / oficiales','urbanos / rurales','modernos / antiguos'], correct:0},
+  {id:334, type:'complemento', theme:4, case:'La Maestra Lupita organiza un proyecto de aprendizaje servicio.', text:'Completa: "El aprendizaje servicio combina el ______ académico con el ______ a la comunidad, generando aprendizaje significativo."', options:['aprendizaje / servicio','examen / castigo','libro / memorización','contenido / repetición'], correct:0},
+  {id:335, type:'complemento', theme:4, case:'El Profesor Daniel trabaja con sus alumnos la investigación comunitaria.', text:'Completa: "La investigación comunitaria parte de la ______ de problemas reales del ______ para generar conocimiento útil."', options:['identificación / territorio','memorización / libro','repetición / examen','observación / cuaderno'], correct:0},
+  {id:336, type:'complemento', theme:4, case:'La Directora Mónica presenta el modelo de gobernanza escolar.', text:'Completa: "La gobernanza escolar participativa incluye la toma de decisiones ______ entre docentes, ______, estudiantes y comunidad."', options:['colaborativa / familias','vertical / autoridades','individual / directores','burocrática / funcionarios'], correct:0},
+  {id:337, type:'complemento', theme:4, case:'El Maestro Fernando trabaja con sus alumnos la recuperación de tradiciones.', text:'Completa: "La recuperación de tradiciones comunitarias fortalece la ______ cultural y genera ______ entre generaciones."', options:['identidad / puentes','competencia / barreras','memorización / exámenes','uniformidad / control'], correct:0},
+  {id:338, type:'complemento', theme:4, case:'La Profesora Sandra explica la educación situada.', text:'Completa: "La educación situada reconoce que el aprendizaje ocurre en ______ específicos y se enriquece con los ______ del contexto."', options:['contextos / recursos','aulas / libros','exámenes / contenidos','calificaciones / promedios'], correct:0},
+  {id:339, type:'complemento', theme:4, case:'El Director Roberto presenta los beneficios de la escuela comunitaria.', text:'Completa: "La escuela comunitaria fortalece el ______ social, promueve la ______ cultural y genera ______ transformador."', options:['tejido / identidad / aprendizaje','control / uniformidad / memorización','aislamiento / competencia / individualismo','poder / jerarquía / dominio'], correct:0},
+  {id:340, type:'complemento', theme:4, case:'La Maestra Verónica cierra su capacitación sobre escuela comunitaria.', text:'Completa: "La escuela como Centro de Aprendizaje Comunitario busca que los estudiantes sean ______ de su realidad y ______ de transformación social."', options:['lectores críticos / agentes','repetidores / observadores','memorizadores / espectadores','seguidores / consumidores'], correct:0}
+];
+
+if(DB.questions.length === 0) DB.questions = [...tema1, ...tema2, ...tema3, ...tema4];
+saveDB();
+
+let currentUser = null, currentQuiz = [], currentQIdx = 0, currentScore = 0, currentAnswers = [];
+let editingQId = null, selectedRole = null, currentTheme = 1, timerInterval = null, timeLeft = TIMER_SECONDS;
+
+function saveDB(){ localStorage.setItem('quizSEP2026_v6', JSON.stringify(DB)); }
+
+function selectRole(role, el){
+  selectedRole = role;
+  document.querySelectorAll('.role-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  const passField = document.getElementById('loginPass');
+  if(role === 'alumno'){ passField.style.display = 'none'; passField.value = ''; }
+  else { passField.style.display = 'block'; }
+}
+
+function doLogin(){
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  const msg = document.getElementById('loginMsg');
+  if(!email){ msg.textContent='⚠️ Ingresa tu correo electrónico'; return; }
+  if(!selectedRole){ msg.textContent='⚠️ Selecciona un rol'; return; }
+  if(selectedRole === 'maestro'){
+    if(!pass){ msg.textContent='⚠️ Ingresa tu contraseña'; return; }
+    const m = DB.users.find(x=>x.email===email && x.pass===pass && x.role==='maestro');
+    if(!m){ msg.textContent='❌ Credenciales de maestro incorrectas'; return; }
+    currentUser = m;
+    document.getElementById('teacherName').textContent = m.name;
+    updateDashboard();
+    showScreen('dashboard');
+  } else {
+    const stu = DB.students.find(x=>x.email===email);
+    if(!stu){ msg.textContent='❌ No estás registrado. Pide a tu maestro que te registre.'; return; }
+    currentUser = stu;
+    document.getElementById('studentName').textContent = stu.name;
+    renderThemeCards();
+    showScreen('themeSelect');
+  }
+}
+
+function logout(){
+  currentUser = null;
+  document.getElementById('loginEmail').value='';
+  document.getElementById('loginPass').value='';
+  document.getElementById('loginMsg').textContent='';
+  showScreen('login');
+}
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateDashboard(){
+  document.getElementById('stTotal').textContent = DB.questions.length;
+  document.getElementById('stT1').textContent = DB.questions.filter(q=>q.theme===1).length;
+  document.getElementById('stT2').textContent = DB.questions.filter(q=>q.theme===2).length;
+  document.getElementById('stT3').textContent = DB.questions.filter(q=>q.theme===3).length;
+  document.getElementById('stT4').textContent = DB.questions.filter(q=>q.theme===4).length;
+  document.getElementById('stAlumnos').textContent = DB.students.length;
+  document.getElementById('stIntentos').textContent = DB.attempts.length;
+  const avg = DB.attempts.length ? Math.round(DB.attempts.reduce((a,b)=>a+b.porcentaje,0)/DB.attempts.length) : 0;
+  document.getElementById('stPromedio').textContent = avg+'%';
+  document.getElementById('stConstancias').textContent = DB.constancias.length;
+}
+
+function renderThemeCards(){
+  const container = document.getElementById('themeCards');
+  const unlock = DB.unlocks[currentUser.email] || {};
+  const now = Date.now();
+  const eightDays = 8 * 24 * 60 * 60 * 1000;
+  const themes = [
+    {id:1, name:'Tema 1', color:'', prev:null},
+    {id:2, name:'Tema 2', color:'t2', prev:1},
+    {id:3, name:'Tema 3', color:'t3', prev:2},
+    {id:4, name:'Tema 4', color:'t4', prev:3}
+  ];
+  container.innerHTML = themes.map(t=>{
+    let locked = false, daysLeft = 0, approved = false;
+    if(t.prev){
+      approved = DB.attempts.filter(a=>a.user===currentUser.email && a.theme===t.prev && a.porcentaje>=90).length > 0;
+      const unlockTime = unlock[t.prev] || 0;
+      locked = !approved || (now - unlockTime < eightDays);
+      if(locked && approved) daysLeft = Math.ceil((eightDays - (now - unlockTime)) / (24*60*60*1000));
+    }
+    return `<div class="theme-card ${locked ? 'locked' : t.color}" ${locked ? '' : `onclick="startQuiz(${t.id})"`}>
+      ${locked ? '<div class="lock-badge">🔒 Bloqueado</div>' : ''}
+      <h3>📘 ${t.name}</h3>
+      ${locked ? `<p style="margin-top:10px;"><b>⏳ Faltan ${daysLeft} días</b></p>` : ''}
+    </div>`;
+  }).join('');
+}
+
+function startTimer(){
+  timeLeft = TIMER_SECONDS;
+  updateTimerDisplay();
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    updateTimerDisplay();
+    if(timeLeft <= 0){ clearInterval(timerInterval); timeUp(); }
+  }, 1000);
+}
+
+function updateTimerDisplay(){
+  document.getElementById('timerDisplay').textContent = timeLeft;
+  const pct = (timeLeft / TIMER_SECONDS) * 100;
+  document.getElementById('timerFill').style.width = pct+'%';
+  const box = document.getElementById('timerBox');
+  if(timeLeft <= 10) box.classList.add('timer-warning');
+  else box.classList.remove('timer-warning');
+}
+
+function stopTimer(){ clearInterval(timerInterval); }
+
+function timeUp(){
+  document.getElementById('feedbackArea').innerHTML = `<div class="feedback time">⏰ ¡Se acabó el tiempo!</div>`;
+  currentAnswers.push({qId:currentQuiz[currentQIdx].id, correct:false, user:null, timeUp:true});
+  document.getElementById('checkBtn').classList.add('hidden');
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+
+function startQuiz(theme){
+  if(theme > 1){
+    const unlock = DB.unlocks[currentUser.email] || {};
+    const prevTheme = theme - 1;
+    const prevApproved = DB.attempts.filter(a=>a.user===currentUser.email && a.theme===prevTheme && a.porcentaje>=90).length > 0;
+    const now = Date.now();
+    const eightDays = 8 * 24 * 60 * 60 * 1000;
+    if(!prevApproved || (now - (unlock[prevTheme]||0) < eightDays)){
+      alert(`🔒 El Tema ${theme} está bloqueado. Debes aprobar el Tema ${prevTheme} con 90%+ y esperar 8 días.`);
+      return;
+    }
+  }
+  currentTheme = theme;
+  currentQuiz = DB.questions.filter(q=>q.theme===theme).sort(()=>Math.random()-0.5);
+  if(currentQuiz.length===0){ alert('No hay preguntas en este tema'); return; }
+  currentQIdx = 0; currentScore = 0; currentAnswers = [];
+  document.getElementById('qTotal').textContent = currentQuiz.length;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = currentQuiz[currentQIdx];
+  document.getElementById('qCurrent').textContent = currentQIdx+1;
+  document.getElementById('qScore').textContent = 'Aciertos: '+currentScore;
+  const pct = Math.round((currentQIdx/currentQuiz.length)*100);
+  document.getElementById('progressFill').style.width = pct+'%';
+  document.getElementById('progressFill').textContent = pct+'%';
+  document.getElementById('feedbackArea').innerHTML = '';
+  document.getElementById('checkBtn').classList.remove('hidden');
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  let html = `<div class="case-box"><b>📖 Caso:</b><br>${escapeHtml(q.case)}</div>`;
+  html += `<h3>${escapeHtml(q.text)}</h3>`;
+
+  if(q.type==='directo' || q.type==='complemento'){
+    html += `<div class="options">` + q.options.map((o,i)=>
+      `<div class="option" data-idx="${i}" onclick="selectOption(this)">${String.fromCharCode(65+i)}) ${escapeHtml(o)}</div>`
+    ).join('') + `</div>`;
+  } else if(q.type==='ordenamiento'){
+    const shuffled = q.items.map((t,i)=>({t,i})).sort(()=>Math.random()-0.5);
+    window._orderItems = shuffled;
+    html += `<p><b>Usa los botones para ordenar:</b></p><div id="orderArea">` +
+      shuffled.map((it,idx)=>`<div class="order-item">
+        <span class="order-num">${idx+1}.</span> ${escapeHtml(it.t)}
+        <button class="btn small" onclick="moveOrder(${idx},-1)" ${idx===0?'disabled':''}>↑</button>
+        <button class="btn small" onclick="moveOrder(${idx},1)" ${idx===shuffled.length-1?'disabled':''}>↓</button>
+      </div>`).join('') + `</div>`;
+  } else if(q.type==='relacion'){
+    const shuffledRight = q.right.map((t,i)=>({t,i})).sort(()=>Math.random()-0.5);
+    window._matchRight = shuffledRight;
+    html += `<div class="match-container">
+      <div class="match-col"><b>📌 Columna A:</b>` +
+        q.left.map((l,i)=>`<div class="match-item"><b>${i+1}.</b> ${escapeHtml(l)}</div>`).join('') +
+      `</div>
+      <div class="match-col"><b>🔗 Relaciona con:</b>` +
+        q.left.map((l,i)=>`<div style="margin:8px 0;"><b>${i+1}.</b>
+          <select class="matchSel" data-idx="${i}">
+            <option value="">-- Selecciona --</option>
+            ${shuffledRight.map((r,j)=>`<option value="${j}">${escapeHtml(r.t)}</option>`).join('')}
+          </select></div>`).join('') +
+      `</div></div>`;
+  }
+  document.getElementById('questionArea').innerHTML = html;
+  startTimer();
+}
+
+function selectOption(el){
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function moveOrder(idx, dir){
+  const newIdx = idx + dir;
+  if(newIdx<0 || newIdx>=window._orderItems.length) return;
+  const tmp = window._orderItems[idx];
+  window._orderItems[idx] = window._orderItems[newIdx];
+  window._orderItems[newIdx] = tmp;
+  renderQuestion_keepOrder();
+}
+
+function renderQuestion_keepOrder(){
+  const area = document.getElementById('orderArea');
+  area.innerHTML = window._orderItems.map((it,idx)=>`<div class="order-item">
+    <span class="order-num">${idx+1}.</span> ${escapeHtml(it.t)}
+    <button class="btn small" onclick="moveOrder(${idx},-1)" ${idx===0?'disabled':''}>↑</button>
+    <button class="btn small" onclick="moveOrder(${idx},1)" ${idx===window._orderItems.length-1?'disabled':''}>↓</button>
+  </div>`).join('');
+}
+
+function checkAnswer(){
+  const q = currentQuiz[currentQIdx];
+  let isCorrect = false, userAns = null;
+  if(q.type==='directo' || q.type==='complemento'){
+    const sel = document.querySelector('.option.selected');
+    if(!sel){ alert('⚠️ Debes seleccionar una opción para continuar'); return; }
+    userAns = parseInt(sel.dataset.idx);
+    isCorrect = userAns === q.correct;
+  } else if(q.type==='ordenamiento'){
+    userAns = window._orderItems.map(it=>it.i);
+    isCorrect = JSON.stringify(userAns) === JSON.stringify(q.correct);
+  } else if(q.type==='relacion'){
+    const sels = [...document.querySelectorAll('.matchSel')];
+    if(sels.some(s=>s.value==='')){ alert('⚠️ Debes relacionar todos los elementos para continuar'); return; }
+    userAns = sels.map(s=>parseInt(s.value));
+    isCorrect = JSON.stringify(userAns) === JSON.stringify(q.correct);
+  }
+  stopTimer();
+  if(isCorrect){
+    currentScore++;
+    document.getElementById('feedbackArea').innerHTML = `<div class="feedback ok">✅ ¡Correcto! Muy bien 🎉</div>`;
+    launchConfetti();
+  } else {
+    document.getElementById('feedbackArea').innerHTML = `<div class="feedback bad">❌ Incorrecto. ¡Sigue intentando!</div>`;
+  }
+  currentAnswers.push({qId:q.id, correct:isCorrect, user:userAns, timeUp:false});
+  document.getElementById('checkBtn').classList.add('hidden');
+  document.getElementById('nextBtn').classList.remove('hidden');
+  document.getElementById('qScore').textContent = 'Aciertos: '+currentScore;
+}
+
+function nextQuestion(){
+  currentQIdx++;
+  if(currentQIdx >= currentQuiz.length) finishQuiz();
+  else renderQuestion();
+}
+
+function finishQuiz(){
+  stopTimer();
+  const pct = Math.round((currentScore/currentQuiz.length)*100);
+  const calificacion = (pct / 10).toFixed(1);
+  DB.attempts.push({user: currentUser.email, userName: currentUser.name, theme: currentTheme, score: currentScore, total: currentQuiz.length, porcentaje: pct, calificacion: parseFloat(calificacion), date: new Date().toLocaleString('es-MX')});
+  if(pct >= 90){
+    if(!DB.unlocks[currentUser.email]) DB.unlocks[currentUser.email] = {};
+    DB.unlocks[currentUser.email][currentTheme] = Date.now();
+    const folio = 'VPE-' + Date.now().toString(36).toUpperCase() + '-' + currentTheme;
+    DB.constancias.push({folio, user: currentUser.email, userName: currentUser.name, theme: currentTheme, calificacion: parseFloat(calificacion), porcentaje: pct, date: new Date().toLocaleString('es-MX'), dateShort: new Date().toLocaleDateString('es-MX')});
+  }
+  saveDB();
+  document.getElementById('resultCircle').textContent = pct+'%';
+  document.getElementById('resultCircle').style.background = pct>=80 ? 'linear-gradient(135deg,#1dd1a1,#10ac84)' : pct>=60 ? 'linear-gradient(135deg,#feca57,#ff9f43)' : 'linear-gradient(135deg,#ee5a6f,#c44569)';
+  document.getElementById('resultMsg').textContent = pct>=90 ? '🏆 ¡EXCELENTE! Constancia emitida' : pct>=80 ? '🎉 ¡Muy bien! Sigue así' : pct>=60 ? '👍 Buen trabajo, sigue practicando' : '📚 Necesitas repasar el tema';
+  document.getElementById('resultDetail').innerHTML = `Acertaste ${currentScore} de ${currentQuiz.length} preguntas.<br><b>Calificación: ${calificacion}/10</b>`;
+  const constSection = document.getElementById('constanciaSection');
+  if(pct >= 90){
+    const lastConst = DB.constancias[DB.constancias.length-1];
+    constSection.innerHTML = `<div style="background:#fff8e7; border:3px solid #c9a961; padding:20px; border-radius:15px; margin:20px 0;">
+      <h3 style="color:#c9a961;">🏆 ¡Felicidades! Has obtenido una constancia</h3>
+      <p><b>Folio:</b> ${lastConst.folio}</p><p><b>Calificación:</b> ${lastConst.calificacion}/10 (${lastConst.porcentaje}%)</p>
+      <button class="btn gold" onclick="showConstancia('${lastConst.folio}')">📜 Ver Constancia</button>
+    </div>`;
+    launchConfetti(50);
+  } else {
+    constSection.innerHTML = `<p style="color:#666; margin:20px 0;">Obtén 90% o más para recibir tu constancia.</p>`;
+  }
+  showScreen('results');
+}
+
+function showConstancia(folio){
+  const c = DB.constancias.find(x=>x.folio===folio);
+  if(!c) return;
+  const logoSVG = `<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" style="width:100px; height:100px;">
+    <path d="M30 140 Q100 120 170 140 L170 160 Q100 140 30 160 Z" fill="#c9a961"/>
+    <path d="M30 140 Q100 120 170 140 L170 145 Q100 125 30 145 Z" fill="#e8c97a"/>
+    <line x1="100" y1="120" x2="100" y2="160" stroke="#8b7355" stroke-width="2"/>
+    <rect x="95" y="80" width="10" height="50" fill="#8b7355"/>
+    <circle cx="100" cy="70" r="8" fill="#6b7b8c"/><circle cx="85" cy="65" r="7" fill="#6b7b8c"/>
+    <circle cx="115" cy="65" r="7" fill="#6b7b8c"/><circle cx="75" cy="55" r="7" fill="#6b7b8c"/>
+    <circle cx="125" cy="55" r="7" fill="#6b7b8c"/><circle cx="90" cy="50" r="7" fill="#6b7b8c"/>
+    <circle cx="110" cy="50" r="7" fill="#6b7b8c"/><circle cx="100" cy="45" r="8" fill="#6b7b8c"/>
+    <circle cx="70" cy="45" r="6" fill="#6b7b8c"/><circle cx="130" cy="45" r="6" fill="#6b7b8c"/>
+    <circle cx="80" cy="40" r="6" fill="#6b7b8c"/><circle cx="120" cy="40" r="6" fill="#6b7b8c"/>
+    <circle cx="100" cy="35" r="7" fill="#6b7b8c"/><circle cx="90" cy="30" r="6" fill="#6b7b8c"/>
+    <circle cx="110" cy="30" r="6" fill="#6b7b8c"/><circle cx="100" cy="25" r="5" fill="#6b7b8c"/>
+    <ellipse cx="85" cy="60" rx="4" ry="6" fill="#c9a961" transform="rotate(-30 85 60)"/>
+    <ellipse cx="115" cy="60" rx="4" ry="6" fill="#c9a961" transform="rotate(30 115 60)"/>
+    <ellipse cx="100" cy="50" rx="4" ry="6" fill="#c9a961"/>
+    <ellipse cx="75" cy="50" rx="4" ry="6" fill="#c9a961" transform="rotate(-45 75 50)"/>
+    <ellipse cx="125" cy="50" rx="4" ry="6" fill="#c9a961" transform="rotate(45 125 50)"/>
+  </svg>`;
+  document.getElementById('constanciaContent').innerHTML = `<div class="constancia">
+    <div class="constancia-header">
+      ${logoSVG}
+      <div style="font-family:'Georgia',serif; color:#c9a961; font-size:1.3em; font-weight:bold; letter-spacing:2px; margin-top:10px;">VAMOS POR LA EDUCACIÓN TLAMACHTILOYAN</div>
+      <div style="font-family:'Brush Script MT',cursive; color:#6b7b8c; font-size:1.2em;">Avanza al siguiente nivel</div>
+    </div>
+    <div class="constancia-body">
+      <div class="constancia-title">CONSTANCIA DE PARTICIPACIÓN</div>
+      <p class="constancia-text">Se otorga la presente constancia a:</p>
+      <div class="constancia-name">${c.userName}</div>
+      <p class="constancia-text">Por haber completado satisfactoriamente el curso:</p>
+      <p style="font-size:1.3em; color:#764ba2; font-weight:bold; margin:20px 0;">📘 Tema ${c.theme}</p>
+      <p class="constancia-text">Obteniendo una calificación de <b style="color:#c9a961; font-size:1.3em;">${c.calificacion}/10</b> (${c.porcentaje}%)</p>
+      <div class="constancia-seal">APROBADO<br>${c.calificacion}/10</div>
+    </div>
+    <div class="constancia-footer">
+      <div><div class="constancia-folio"><b>Folio:</b> ${c.folio}</div><div class="constancia-folio"><b>Fecha:</b> ${c.dateShort}</div></div>
+      <div style="text-align:right;"><div style="border-top:2px solid #333; padding-top:5px; margin-top:40px; width:200px;">
+        <div style="font-size:.9em;">Firma del Director</div><div style="font-size:.8em; color:#666;">Vamos por la Educación A.C.</div>
+      </div></div>
+    </div>
+  </div>`;
+  showScreen('constanciaView');
+}
+
+function launchConfetti(n=20){
+  const colors = ['#ff6b6b','#feca57','#48dbfb','#1dd1a1','#764ba2','#c9a961'];
+  for(let i=0;i<n;i++){
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random()*100+'%';
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.animationDelay = Math.random()+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 3500);
+  }
+}
+
+function renderStudentsList(){
+  const list = document.getElementById('studentsList');
+  document.getElementById('studentCount').textContent = DB.students.length;
+  if(DB.students.length===0){ list.innerHTML='<p>No hay alumnos registrados.</p>'; return; }
+  list.innerHTML = DB.students.map(s=>{
+    const attempts = DB.attempts.filter(a=>a.user===s.email).length;
+    const bestScore = DB.attempts.filter(a=>a.user===s.email).reduce((max,a)=>Math.max(max,a.porcentaje),0);
+    return `<div class="student-card"><div class="info">
+      <b>${escapeHtml(s.name)}</b><br><span class="email">📧 ${escapeHtml(s.email)}</span><br>
+      <small>Intentos: ${attempts} · Mejor: ${bestScore}%</small>
+    </div></div>`;
+  }).join('');
+}
+
+function openStudentModal(){
+  document.getElementById('studentModalTitle').textContent = 'Nuevo Alumno';
+  document.getElementById('studentNameInput').value = '';
+  document.getElementById('studentEmailInput').value = '';
+  document.getElementById('studentModalMsg').textContent = '';
+  document.getElementById('studentModal').classList.add('active');
+}
+function closeStudentModal(){ document.getElementById('studentModal').classList.remove('active'); }
+
+function saveStudent(){
+  const name = document.getElementById('studentNameInput').value.trim();
+  const email = document.getElementById('studentEmailInput').value.trim().toLowerCase();
+  const msg = document.getElementById('studentModalMsg');
+  if(!name || !email){ msg.textContent = '⚠️ Completa todos los campos'; return; }
+  if(!email.includes('@')){ msg.textContent = '⚠️ Correo inválido'; return; }
+  if(DB.students.find(s=>s.email===email)){ msg.textContent = '⚠️ Ya existe un alumno con ese correo'; return; }
+  DB.students.push({name, email});
+  saveDB(); closeStudentModal(); renderStudentsList(); updateDashboard();
+  alert('✅ Alumno registrado correctamente');
+}
+
+function openBulkModal(){
+  document.getElementById('bulkPaste').value = '';
+  document.getElementById('csvFile').value = '';
+  document.getElementById('bulkMsg').textContent = '';
+  document.getElementById('bulkModal').classList.add('active');
+}
+function closeBulkModal(){ document.getElementById('bulkModal').classList.remove('active'); }
+
+function switchBulkTab(tab){
+  document.querySelectorAll('#bulkModal .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#bulkModal .tab-content').forEach(t=>t.classList.remove('active'));
+  if(tab==='paste'){
+    document.querySelector('#bulkModal .tab:nth-child(1)').classList.add('active');
+    document.getElementById('pasteTab').classList.add('active');
+  } else {
+    document.querySelector('#bulkModal .tab:nth-child(2)').classList.add('active');
+    document.getElementById('csvTab').classList.add('active');
+  }
+}
+
+function saveBulkStudents(){
+  const msg = document.getElementById('bulkMsg');
+  let lines = [];
+  const activeTab = document.querySelector('#bulkModal .tab-content.active').id;
+  if(activeTab==='pasteTab'){
+    const text = document.getElementById('bulkPaste').value.trim();
+    if(!text){ msg.textContent='⚠️ Pega la lista de alumnos'; return; }
+    lines = text.split('\n').map(l=>l.trim()).filter(l=>l);
+    processBulkLines(lines);
+  } else {
+    const file = document.getElementById('csvFile').files[0];
+    if(!file){ msg.textContent='⚠️ Selecciona un archivo CSV'; return; }
+    const reader = new FileReader();
+    reader.onload = function(e){
+      lines = e.target.result.split('\n').map(l=>l.trim()).filter(l=>l);
+      processBulkLines(lines);
+    };
+    reader.readAsText(file);
+  }
+}
+
+function processBulkLines(lines){
+  let added = 0, skipped = 0, errors = [];
+  lines.forEach((line, idx)=>{
+    const parts = line.split(',').map(p=>p.trim());
+    if(parts.length < 2){ errors.push(`Línea ${idx+1}: formato inválido`); return; }
+    const [name, email] = parts;
+    if(!email.includes('@')){ errors.push(`Línea ${idx+1}: correo inválido`); return; }
+    if(DB.students.find(s=>s.email===email)){ skipped++; return; }
+    DB.students.push({name, email});
+    added++;
+  });
+  saveDB(); closeBulkModal(); renderStudentsList(); updateDashboard();
+  let resultMsg = `✅ ${added} alumnos registrados`;
+  if(skipped>0) resultMsg += `, ${skipped} omitidos`;
+  if(errors.length>0) resultMsg += `\n\n⚠️ Errores:\n${errors.join('\n')}`;
+  alert(resultMsg);
+}
+
+function renderQuestionsList(){
+  const list = document.getElementById('questionsList');
+  const filter = document.getElementById('themeFilter').value;
+  const qs = filter==='all' ? DB.questions : DB.questions.filter(q=>q.theme==filter);
+  document.getElementById('qCount').textContent = qs.length;
+  if(qs.length===0){ list.innerHTML='<p>No hay preguntas.</p>'; return; }
+  list.innerHTML = qs.map(q=>`<div class="question-card">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+      <div><b>#${q.id}</b> <span class="tag ${q.type}">${typeLabel(q.type)}</span> <span class="tag" style="background:${q.theme===1?'#764ba2':q.theme===2?'#1dd1a1':q.theme===3?'#feca57':'#ee5a6f'}; color:#fff;">Tema ${q.theme}</span></div>
+      <div><button class="btn small blue" onclick="editQuestion(${q.id})">✏️ Editar</button></div>
+    </div>
+    <div class="case-box">${escapeHtml(q.case).substring(0,200)}...</div>
+    <p><b>Pregunta:</b> ${escapeHtml(q.text)}</p>
+  </div>`).join('');
+}
+
+function typeLabel(t){ return {directo:'📝 Directa', ordenamiento:'🔢 Ordenamiento', relacion:'🔗 Relación', complemento:'🧩 Complemento'}[t]; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function openQuestionModal(id=null){
+  editingQId = id;
+  document.getElementById('modalTitle').textContent = id ? 'Editar Pregunta' : 'Nueva Pregunta';
+  if(id){
+    const q = DB.questions.find(x=>x.id===id);
+    document.getElementById('qTheme').value = q.theme;
+    document.getElementById('qType').value = q.type;
+    document.getElementById('qCase').value = q.case;
+    document.getElementById('qText').value = q.text;
+    renderModalFields(q);
+  } else {
+    document.getElementById('qTheme').value = '1';
+    document.getElementById('qType').value = 'directo';
+    document.getElementById('qCase').value = '';
+    document.getElementById('qText').value = '';
+    renderModalFields();
+  }
+  document.getElementById('questionModal').classList.add('active');
+}
+function closeModal(){ document.getElementById('questionModal').classList.remove('active'); }
+
+function renderModalFields(q=null){
+  const t = document.getElementById('qType').value;
+  const f = document.getElementById('modalFields');
+  if(t==='directo' || t==='complemento'){
+    const opts = q && q.options ? q.options : ['Opción A','Opción B','Opción C','Opción D'];
+    const correct = q ? q.correct : 0;
+    f.innerHTML = `<label>Opciones (marca la correcta):</label>` +
+      opts.map((o,i)=>`<div style="display:flex; gap:5px; align-items:center;">
+        <input type="radio" name="correctOpt" value="${i}" ${i===correct?'checked':''}>
+        <input type="text" class="optInput" value="${escapeHtml(o)}" placeholder="Opción ${i+1}">
+      </div>`).join('');
+  } else if(t==='ordenamiento'){
+    const items = q && q.items ? q.items : ['Elemento 1','Elemento 2','Elemento 3','Elemento 4'];
+    const correct = q && q.correct ? q.correct : [0,1,2,3];
+    const ordered = correct.map(i=>items[i]);
+    f.innerHTML = `<label>Elementos en orden CORRECTO:</label>` +
+      ordered.map((o,i)=>`<input type="text" class="ordInput" value="${escapeHtml(o)}" placeholder="Posición ${i+1}">`).join('');
+  } else if(t==='relacion'){
+    const left = q && q.left ? q.left : ['Concepto 1','Concepto 2','Concepto 3','Concepto 4'];
+    const right = q && q.right ? q.right : ['Definición 1','Definición 2','Definición 3','Definición 4'];
+    f.innerHTML = `<div class="match-container">
+      <div class="match-col"><b>Columna A:</b>${left.map((l,i)=>`<input type="text" class="leftInput" value="${escapeHtml(l)}">`).join('')}</div>
+      <div class="match-col"><b>Columna B:</b>${right.map((r,i)=>`<input type="text" class="rightInput" value="${escapeHtml(r)}">`).join('')}</div>
+    </div>`;
+  }
+}
+
+function saveQuestion(){
+  const theme = parseInt(document.getElementById('qTheme').value);
+  const type = document.getElementById('qType').value;
+  const caseText = document.getElementById('qCase').value.trim();
+  const text = document.getElementById('qText').value.trim();
+  if(!caseText || !text){ alert('⚠️ Completa el caso y la pregunta'); return; }
+  let data = {theme, type, case:caseText, text};
+  if(type==='directo' || type==='complemento'){
+    const opts = [...document.querySelectorAll('.optInput')].map(i=>i.value.trim());
+    const correct = [...document.querySelectorAll('input[name="correctOpt"]')].findIndex(r=>r.checked);
+    if(opts.some(o=>!o) || correct<0){ alert('⚠️ Completa las opciones y marca la correcta'); return; }
+    data.options = opts; data.correct = correct;
+  } else if(type==='ordenamiento'){
+    const items = [...document.querySelectorAll('.ordInput')].map(i=>i.value.trim());
+    if(items.some(i=>!i)){ alert('⚠️ Completa todos los elementos'); return; }
+    data.items = items; data.correct = [0,1,2,3].slice(0,items.length);
+  } else if(type==='relacion'){
+    const left = [...document.querySelectorAll('.leftInput')].map(i=>i.value.trim());
+    const right = [...document.querySelectorAll('.rightInput')].map(i=>i.value.trim());
+    if(left.some(l=>!l) || right.some(r=>!r)){ alert('⚠️ Completa todos los elementos'); return; }
+    data.left = left; data.right = right;
+    data.correct = [0,1,2,3].slice(0,left.length);
+  }
+  if(editingQId){
+    const idx = DB.questions.findIndex(q=>q.id===editingQId);
+    DB.questions[idx] = {...DB.questions[idx], ...data};
+  } else {
+    data.id = Math.max(0,...DB.questions.map(q=>q.id))+1;
+    DB.questions.push(data);
+  }
+  saveDB(); closeModal(); renderQuestionsList(); updateDashboard();
+  alert('✅ Pregunta guardada');
+}
+
+function editQuestion(id){ openQuestionModal(id); }
+
+function renderResults(){
+  const list = document.getElementById('resultsList');
+  if(DB.attempts.length===0){ list.innerHTML='<p>Aún no hay intentos.</p>'; return; }
+  list.innerHTML = `<table>
+    <tr><th>Alumno</th><th>Correo</th><th>Tema</th><th>Aciertos</th><th>Calif.</th><th>%</th><th>Fecha</th></tr>
+    ${DB.attempts.slice().reverse().map(a=>`<tr><td>${escapeHtml(a.userName)}</td><td>${escapeHtml(a.user)}</td><td>Tema ${a.theme}</td>
+      <td>${a.score}/${a.total}</td><td><b>${a.calificacion}/10</b></td>
+      <td><b style="color:${a.porcentaje>=80?'#1dd1a1':a.porcentaje>=60?'#ff9f43':'#ee5a6f'}">${a.porcentaje}%</b></td>
+      <td>${a.date}</td></tr>`).join('')}
+  </table>`;
+}
+
+function renderConstancias(){
+  const list = document.getElementById('constanciasList');
+  if(DB.constancias.length===0){ list.innerHTML='<p>Aún no se han emitido constancias.</p>'; return; }
+  list.innerHTML = `<table>
+    <tr><th>Folio</th><th>Alumno</th><th>Tema</th><th>Calificación</th><th>Fecha</th><th>Acción</th></tr>
+    ${DB.constancias.slice().reverse().map(c=>`<tr><td><b>${c.folio}</b></td><td>${escapeHtml(c.userName)}</td><td>Tema ${c.theme}</td>
+      <td><b style="color:#c9a961;">${c.calificacion}/10</b></td><td>${c.dateShort}</td>
+      <td><button class="btn small gold" onclick="showConstancia('${c.folio}')">📜 Ver</button></td></tr>`).join('')}
+  </table>`;
+}
+
+const _showScreen = showScreen;
+window.showScreen = function(id){
+  _showScreen(id);
+  if(id==='manageQuestions') renderQuestionsList();
+  if(id==='manageStudents') renderStudentsList();
+  if(id==='viewResults') renderResults();
+  if(id==='viewConstancias') renderConstancias();
+  if(id==='dashboard') updateDashboard();
+};
+</script>
+</body>
+</html>
